@@ -1,0 +1,25 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Padrox
+{
+    /// <summary>
+    /// One repository for all scriptable objects. Create your query methods here to keep your business logic clean.
+    /// I make this a MonoBehaviour as sometimes I add some debug/development references in the editor.
+    /// If you don't feel free to make this a standard class
+    /// </summary>
+    public class ResourceSystem : Singleton<ResourceSystem>
+    {
+        protected override void Awake()
+        {
+            base.Awake();
+            AssembleResources();
+        }
+
+        private void AssembleResources()
+        {
+
+        }
+    }
+}
