@@ -255,7 +255,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 8.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -298,7 +298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a160d838ff8b4b4693ac20007e008c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_AssetsPPU: 80
+  m_AssetsPPU: 16
   m_RefResolutionX: 320
   m_RefResolutionY: 180
   m_UpscaleRT: 0
@@ -597,37 +597,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6235883fc5b2158458915b634947497a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1030268444 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2374940295090521508, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
-  m_PrefabInstance: {fileID: 8735036037710767536}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1030268454
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1030268444}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24ced9862a584e34bbbd073345aac1b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MaxHealth:
-    BaseValue: 0
-  AttackDamage:
-    BaseValue: 0
-  AttackSpeed:
-    BaseValue: 0
-  Range:
-    BaseValue: 0
-  WideAOERange:
-    BaseValue: 0
-  MoveSpeed:
-    BaseValue: 0
-  GravityResistance:
-    BaseValue: 0
 --- !u!1 &1055882097
 GameObject:
   m_ObjectHideFlags: 0
@@ -747,7 +716,7 @@ GameObject:
   - component: {fileID: 1602110846}
   m_Layer: 0
   m_Name: TempCollider
-  m_TagString: Untagged
+  m_TagString: Border
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -862,21 +831,13 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 953725297382395508, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
-      propertyPath: m_LinearDrag
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 953725297382395508, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
-      propertyPath: m_Interpolate
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 953725297382395508, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
-      propertyPath: m_GravityScale
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 2374940295090521508, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3730900820212306370, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
+      propertyPath: MoveSpeed.BaseValue
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6871654114220022170, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
       propertyPath: m_RootOrder
@@ -920,10 +881,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6871654114220022170, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7525796092782717049, guid: fe0b4076204505f4a8730d6f71a9b958, type: 3}
-      propertyPath: m_ActionEvents.Array.data[1].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

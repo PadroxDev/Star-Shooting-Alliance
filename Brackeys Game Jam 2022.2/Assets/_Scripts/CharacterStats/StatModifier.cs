@@ -1,3 +1,5 @@
+using System;
+
 namespace Padrox.CharacterStats
 {
     public enum StatModType
@@ -7,6 +9,7 @@ namespace Padrox.CharacterStats
         PercentMult = 300,
     }
 
+    [Serializable]
     public class StatModifier
     {
         public readonly float Value;

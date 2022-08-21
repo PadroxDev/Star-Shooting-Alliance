@@ -14,10 +14,5 @@ namespace Padrox
                 return _camera;
             }
         }
-
-        public static float GetFixedStat(int stat)
-        {
-            return stat / 10;
-        }
     }
 }
