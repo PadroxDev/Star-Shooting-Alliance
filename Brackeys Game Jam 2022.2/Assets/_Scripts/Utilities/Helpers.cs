@@ -14,20 +14,5 @@ namespace Padrox
                 return _camera;
             }
         }
-
-        private static GameObject _player;
-        public static GameObject Player
-        {
-            get
-            {
-                if (_player == null) _player = GameObject.FindGameObjectWithTag("Player");
-                return _player;
-            }
-        }
-
-        public static float GetFixedMoveSpeed(int speed)
-        {
-            return speed / 10;
-        }
     }
 }
