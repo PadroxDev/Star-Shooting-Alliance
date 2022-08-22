@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Flying
+  m_Name: flying_left
   serializedVersion: 6
   m_Legacy: 0
   m_Compressed: 0
@@ -20,11 +20,11 @@ AnimationClip:
   m_PPtrCurves:
   - curve:
     - time: 0
-      value: {fileID: -30119922, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
+      value: {fileID: -1130367484, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
     - time: 0.1
-      value: {fileID: -1893546252, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
+      value: {fileID: -359795791, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
     - time: 0.2
-      value: {fileID: -1140501375, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
+      value: {fileID: 1338308209, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -44,9 +44,9 @@ AnimationClip:
       customType: 23
       isPPtrCurve: 1
     pptrCurveMapping:
-    - {fileID: -30119922, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
-    - {fileID: -1893546252, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
-    - {fileID: -1140501375, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
+    - {fileID: -1130367484, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
+    - {fileID: -359795791, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
+    - {fileID: 1338308209, guid: 29e1a29fb756ae1498049406e604ea65, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

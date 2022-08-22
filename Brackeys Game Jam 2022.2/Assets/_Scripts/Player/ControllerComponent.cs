@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Padrox.CharacterStats;
@@ -13,7 +12,7 @@ namespace Padrox
 
         #region Default Unity Functions
 
-        void Start()
+        void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
             _stats = GetComponent<CharStats>();
@@ -22,7 +21,7 @@ namespace Padrox
         #endregion
 
         /// <summary>
-        /// Move the player along the given Direction
+        /// Move the character along the given Direction
         /// <para>
         /// Have to be called from FixedUpdate once per frame.
         /// </para>
@@ -30,10 +29,12 @@ namespace Padrox
         /// <param name="Direction"></param>
         public void MoveTo(Vector2 Direction)
         {
-            //Vector2 delta = Direction * Helpers.GetFixedStat(MoveSpeed) * Time.fixedDeltaTime;
-            //_rb.MovePosition(_rb.position + delta);
-
             _rb.AddForce(Direction * _stats.MoveSpeed.Value, ForceMode2D.Force);
+        }
+
+        public void Dash(Vector2 Direction, float Force)
+        {
+            _rb.AddForce(Direction * Force, ForceMode2D.Impulse);
         }
     }
 }
