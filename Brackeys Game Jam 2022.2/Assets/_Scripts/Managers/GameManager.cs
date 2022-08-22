@@ -1,21 +1,16 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Padrox
 {
-    public class GameManager : MonoBehaviour
+    public class GameManager : Singleton<GameManager>
     {
-        // Start is called before the first frame update
-        void Start()
+        /// <summary>
+        /// Triggers the fight by loading the scene at the given fightIndex
+        /// </summary>
+        /// <param name="fightIndex"></param>
+        public void TriggerFight(int fightIndex)
         {
-        
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-        
+            Debug.Log("Start the fight at index: " + fightIndex);
         }
     }
 }

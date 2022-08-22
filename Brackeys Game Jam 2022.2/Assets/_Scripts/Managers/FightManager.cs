@@ -1,0 +1,46 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Padrox.CharacterStats;
+
+namespace Padrox
+{
+    public class FightManager : Singleton<FightManager>
+    {
+        [SerializeField] private float GravityScale = 1f;
+
+        [Header("Player & Enemy Prefabs"), SerializeField]
+        private PlayerStats _playerPrefab;
+        [SerializeField]
+        private EnemyStats _enemyPrefab;
+
+        private PlayerStats _playerStats;
+        private Rigidbody2D _playerRb;
+
+        private void Start()
+        {
+            var playerSpawn = GameObject.FindGameObjectWithTag("PlayerSpawn");
+            if (playerSpawn == null) Debug.LogError("No player spawn found");
+            var enemySpawn = GameObject.FindGameObjectWithTag("EnemySpawn");
+            if (enemySpawn == null) Debug.LogError("No enemy spawn found");
+
+            var playerSpawned = Instantiate(_playerPrefab, playerSpawn.transform.position, Quaternion.identity);
+            var enemySpawned = Instantiate(_enemyPrefab, enemySpawn.transform.position, Quaternion.identity);
+
+            _playerStats = playerSpawned.GetComponent<PlayerStats>();
+            _playerRb = playerSpawned.GetComponent<Rigidbody2D>();
+
+            _playerRb.gravityScale = GravityScale * (1 - Mathf.Clamp01(_playerStats.GravityResistance.Value));
+        }
+
+        private void Win()
+        {
+
+        }
+
+        private void Lost()
+        {
+
+        }
+    }
+}
