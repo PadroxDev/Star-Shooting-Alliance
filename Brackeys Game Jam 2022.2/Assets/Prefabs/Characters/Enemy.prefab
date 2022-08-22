@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7426776657414012078}
   - component: {fileID: 2168056088204640601}
   m_Layer: 0
-  m_Name: EnemyPrefab
+  m_Name: Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

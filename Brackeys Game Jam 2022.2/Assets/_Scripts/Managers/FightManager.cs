@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Padrox.CharacterStats;
+using UnityEngine.InputSystem;
 
 namespace Padrox
 {
@@ -24,13 +25,21 @@ namespace Padrox
             var enemySpawn = GameObject.FindGameObjectWithTag("EnemySpawn");
             if (enemySpawn == null) Debug.LogError("No enemy spawn found");
 
-            var playerSpawned = Instantiate(_playerPrefab, playerSpawn.transform.position, Quaternion.identity);
-            var enemySpawned = Instantiate(_enemyPrefab, enemySpawn.transform.position, Quaternion.identity);
+            var playerSpawned = Instantiate(_playerPrefab, playerSpawn.transform.position, Quaternion.identity, transform);
+            var enemySpawned = Instantiate(_enemyPrefab, enemySpawn.transform.position, Quaternion.identity, transform);
 
             _playerStats = playerSpawned.GetComponent<PlayerStats>();
             _playerRb = playerSpawned.GetComponent<Rigidbody2D>();
 
             _playerRb.gravityScale = GravityScale * (1 - Mathf.Clamp01(_playerStats.GravityResistance.Value));
+        }
+
+        private void Update()
+        {
+            if (Keyboard.current.tKey.wasPressedThisFrame)
+            {
+                _playerRb.AddForce(Vector2.down * 30, ForceMode2D.Impulse);
+            }
         }
 
         private void Win()
