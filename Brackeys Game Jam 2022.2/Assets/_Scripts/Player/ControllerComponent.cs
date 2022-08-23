@@ -22,9 +22,6 @@ namespace Padrox
 
         /// <summary>
         /// Move the character along the given Direction
-        /// <para>
-        /// Have to be called from FixedUpdate once per frame.
-        /// </para>
         /// </summary>
         /// <param name="Direction"></param>
         public void MoveTo(Vector2 Direction)

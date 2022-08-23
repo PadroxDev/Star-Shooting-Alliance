@@ -65,7 +65,6 @@ namespace Padrox
         {
             if (ctx.performed)
             {
-                Debug.Log("Pressed");
             }
         }
 

@@ -44,6 +44,15 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ActiveGift1"",
+                    ""type"": ""Button"",
+                    ""id"": ""726fd2b7-c77d-43e9-97c1-f83359650e85"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -156,6 +165,17 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
                     ""action"": ""LeftButtonClick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b09cd540-04e3-4e56-95ee-e70536e54c61"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KBM"",
+                    ""action"": ""ActiveGift1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -183,6 +203,7 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_LeftButtonClick = m_Player.FindAction("LeftButtonClick", throwIfNotFound: true);
+        m_Player_ActiveGift1 = m_Player.FindAction("ActiveGift1", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -244,12 +265,14 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
     private IPlayerActions m_PlayerActionsCallbackInterface;
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_LeftButtonClick;
+    private readonly InputAction m_Player_ActiveGift1;
     public struct PlayerActions
     {
         private @PlayerInputActions m_Wrapper;
         public PlayerActions(@PlayerInputActions wrapper) { m_Wrapper = wrapper; }
         public InputAction @Move => m_Wrapper.m_Player_Move;
         public InputAction @LeftButtonClick => m_Wrapper.m_Player_LeftButtonClick;
+        public InputAction @ActiveGift1 => m_Wrapper.m_Player_ActiveGift1;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -265,6 +288,9 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
                 @LeftButtonClick.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLeftButtonClick;
                 @LeftButtonClick.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLeftButtonClick;
                 @LeftButtonClick.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLeftButtonClick;
+                @ActiveGift1.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGift1;
+                @ActiveGift1.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGift1;
+                @ActiveGift1.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGift1;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -275,6 +301,9 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
                 @LeftButtonClick.started += instance.OnLeftButtonClick;
                 @LeftButtonClick.performed += instance.OnLeftButtonClick;
                 @LeftButtonClick.canceled += instance.OnLeftButtonClick;
+                @ActiveGift1.started += instance.OnActiveGift1;
+                @ActiveGift1.performed += instance.OnActiveGift1;
+                @ActiveGift1.canceled += instance.OnActiveGift1;
             }
         }
     }
@@ -292,5 +321,6 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
     {
         void OnMove(InputAction.CallbackContext context);
         void OnLeftButtonClick(InputAction.CallbackContext context);
+        void OnActiveGift1(InputAction.CallbackContext context);
     }
 }

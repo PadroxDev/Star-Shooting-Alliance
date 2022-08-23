@@ -5,7 +5,9 @@ namespace Padrox.CharacterStats
     public class PlayerStats : CharStats
     {
         public CharacterStat AttackDamage;
-        public CharacterStat AttackSpeed;
+        public CharacterStat AttackRate;
+        public CharacterStat ProjectileLifetime;
+        public CharacterStat ProjectileSpeed;
         public CharacterStat GravityResistance;
 
         public override void Die()

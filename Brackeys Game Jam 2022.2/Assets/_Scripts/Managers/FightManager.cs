@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Padrox.CharacterStats;
 using UnityEngine.InputSystem;
+using Padrox.Gifts;
 
 namespace Padrox
 {
@@ -18,6 +19,7 @@ namespace Padrox
         private PlayerStats _playerStats;
         private Rigidbody2D _playerRb;
         private BrainComponent _playerBrain;
+        private GiftsHolder _playerGifts;
         private EnemyAI _enemyAI;
 
         private void Awake()
@@ -33,9 +35,12 @@ namespace Padrox
             _playerStats = playerSpawned.GetComponent<PlayerStats>();
             _playerRb = playerSpawned.GetComponent<Rigidbody2D>();
             _playerBrain = playerSpawned.GetComponent<BrainComponent>();
+            _playerGifts = playerSpawned.GetComponent<GiftsHolder>();
 
-            _playerRb.gravityScale = GravityScale * (1 - Mathf.Clamp01(_playerStats.GravityResistance.Value));
+            _playerGifts.TriggerPassiveGifts();
+            _playerStats.Init();
             _playerBrain.SetEnemy(enemySpawned.transform);
+            _playerRb.gravityScale = GravityScale * (1 - Mathf.Clamp01(_playerStats.GravityResistance.Value));
 
             _enemyAI = enemySpawned.GetComponent<EnemyAI>();
 

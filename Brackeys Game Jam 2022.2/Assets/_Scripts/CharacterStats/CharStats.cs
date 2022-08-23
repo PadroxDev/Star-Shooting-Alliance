@@ -10,7 +10,7 @@ namespace Padrox.CharacterStats
 
         public CharacterStat MoveSpeed;
 
-        private void Awake()
+        public virtual void Init()
         {
             currentHealth = (int)MaxHealth.Value;
         }
