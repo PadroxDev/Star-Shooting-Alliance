@@ -52,7 +52,7 @@ GameObject:
   - component: {fileID: -1192475980274962595}
   - component: {fileID: 7338295761972058773}
   m_Layer: 0
-  m_Name: Player
+  m_Name: PlayerPrefab
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -143,8 +143,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde86e02fa33f204ebd1441d04d74152, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _distanceFromBody: 0
-  _projectilePrefab: {fileID: 6117335643171292698, guid: 83f6afc4e1ff6f948b136878350acdc1, type: 3}
+  _projectilePrefab: {fileID: 3347410132567577470, guid: 7cded202bbb9ffd4e813afdcb1f4a34c, type: 3}
+  _distanceWithBody: 0.5
 --- !u!114 &3730900820212306370
 MonoBehaviour:
   m_ObjectHideFlags: 0
