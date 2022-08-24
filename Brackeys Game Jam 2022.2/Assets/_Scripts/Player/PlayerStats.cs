@@ -8,6 +8,7 @@ namespace Padrox.CharacterStats
         public CharacterStat AttackRate;
         public CharacterStat ProjectileLifetime;
         public CharacterStat ProjectileSpeed;
+        public CharacterStat ProjectilePerce;
         public CharacterStat GravityResistance;
 
         public override void Die()

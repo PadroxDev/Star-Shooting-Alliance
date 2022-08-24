@@ -20,10 +20,13 @@ namespace Padrox
         private Rigidbody2D _playerRb;
         private BrainComponent _playerBrain;
         private GiftsHolder _playerGifts;
+        private EnemyStats _enemyStats;
         private EnemyAI _enemyAI;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+
             var playerSpawn = GameObject.FindGameObjectWithTag("PlayerSpawn");
             if (playerSpawn == null) Debug.LogError("No player spawn found");
             var enemySpawn = GameObject.FindGameObjectWithTag("EnemySpawn");
@@ -42,8 +45,10 @@ namespace Padrox
             _playerBrain.SetEnemy(enemySpawned.transform);
             _playerRb.gravityScale = GravityScale * (1 - Mathf.Clamp01(_playerStats.GravityResistance.Value));
 
+            _enemyStats = enemySpawned.GetComponent<EnemyStats>();
             _enemyAI = enemySpawned.GetComponent<EnemyAI>();
 
+            _enemyStats.Init();
             _enemyAI.SetTarget(playerSpawned.transform);
         }
 

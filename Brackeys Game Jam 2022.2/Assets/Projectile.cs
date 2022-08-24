@@ -1,28 +1,85 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using Padrox.CharacterStats;
 using UnityEngine;
 
 namespace Padrox
 {
     public class Projectile : MonoBehaviour
     {
+        [SerializeField]
+        private LayerMask whatIsBorder;
+
         public Vector3 ShootDir { get; private set; }
+        public int Damage { get; private set; }
         public float Speed { get; private set; }
+        public int Perce { get; private set; }
 
-        public void Setup(Vector3 shootDir, float speed)
+        public List<Collider2D> TargetsHit { get; private set; }
+
+        public int bounces { get; private set; } = 3;
+
+        Rigidbody2D rb;
+
+        public void Setup(Vector3 shootDir, int damage, float speed, int perce)
         {
-            Rigidbody2D rb = GetComponent<Rigidbody2D>();
-            ShootDir = shootDir;
-            Speed = speed;
+            rb = GetComponent<Rigidbody2D>();
 
-            rb.AddForce(shootDir * speed, ForceMode2D.Impulse);
-            transform.eulerAngles = new Vector3(0, 0, Helpers.GetAngleFromVectorFloat(shootDir));
+            Damage = damage;
+            Speed = speed;
+            Perce = perce;
+
+            SetDirection(shootDir);
+
+            TargetsHit = new List<Collider2D>();
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            Debug.Log("Collision: " + collision.collider.name);
+            
         }
 
         private void OnTriggerEnter2D(Collider2D collider)
         {
             if (collider.tag == "Border")
             {
-                Destroy(gameObject);
+                if (bounces > 0)
+                    Bounce(collider);
+                else
+                    Destroy(gameObject);
+                return;
             }
+
+            EnemyStats enemyStats = collider.GetComponent<EnemyStats>();
+            if (enemyStats == null || TargetsHit.Contains(collider)) return;
+
+            enemyStats.TakeDamage(Damage);
+            Perce--;
+            if (Perce < 0) Destroy(gameObject);
+            else TargetsHit.Add(collider);
+        }
+
+        private void SetDirection(Vector2 direction)
+        {
+            ShootDir = direction;
+            rb.velocity = (ShootDir * Speed);
+            transform.eulerAngles = new Vector3(0, 0, Helpers.GetAngleFromVectorFloat(ShootDir));
+        }
+
+        private void Bounce(Collider2D collider)
+        {
+            bounces--;
+            Vector3 colliderPoint = collider.ClosestPoint(transform.position);
+            Vector3 direction = colliderPoint - transform.position;
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, direction.normalized, direction.magnitude, whatIsBorder);
+            if (!hit) return;
+            Debug.Log("Passed");
+            Vector3 reflectDir = Vector3.Reflect(transform.right, hit.normal);
+            Debug.DrawLine(transform.position, transform.position + reflectDir * 3f, Color.red, 3f);
+            SetDirection(reflectDir.normalized);
         }
     }
 }

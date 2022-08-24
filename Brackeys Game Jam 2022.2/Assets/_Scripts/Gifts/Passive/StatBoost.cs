@@ -11,7 +11,8 @@ namespace Padrox.Gifts
         AttackSpeed = 101,
         ProjectileLifetime = 102,
         ProjectileSpeed = 103,
-        GravityResistance = 104,
+        ProjectilePerce = 104,
+        GravityResistance = 105,
         EnemyRelatedStuff = 200 // Enemy
     }
 
@@ -54,6 +55,9 @@ namespace Padrox.Gifts
                         break;
                     case StatType.ProjectileSpeed:
                         stats.ProjectileSpeed.AddModifier(mod);
+                        break;
+                    case StatType.ProjectilePerce:
+                        stats.ProjectilePerce.AddModifier(mod);
                         break;
                     case StatType.GravityResistance:
                         stats.GravityResistance.AddModifier(mod);
