@@ -1,31 +1,25 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Padrox.Gifts
 {
+    public enum GiftState
+    {
+        ready,
+        active,
+        cooldown,
+    }
+
     public class GiftsHolder : MonoBehaviour
     {
-        [SerializeField]
-        private List<PassiveGift> passiveGifts = new List<PassiveGift>();
+        public ActiveGift[] Gifts = new ActiveGift[5];
 
         [Space]
 
-        public Gift _gift;
-        float _cooldownTime;
-        float _activeTime;
-        float _inputInfo;
-
-        enum GiftState
-        {
-            ready,
-            active,
-            cooldown,
-        }
-        GiftState state = GiftState.ready;
-
-        PlayerInput _playerInput;
+        [SerializeField]
+        private List<PassiveGift> passiveGifts = new List<PassiveGift>();
 
         public void TriggerPassiveGifts()
         {
@@ -37,45 +31,81 @@ namespace Padrox.Gifts
 
         void Update()
         {
-            switch(state)
+            for (int i = 0; i < 5; i++)
             {
-                case GiftState.ready:
-                    if (_inputInfo > 0.1f)
+                ActiveGift gift = Gifts[i];
+                if (gift.Gift != null)
+                {
+                    switch(gift.State)
                     {
-                        _gift.Activate(gameObject);
-                        state = GiftState.active;
-                        _activeTime = _gift.activeTime;
+                        case GiftState.ready:
+                            if (gift.InputInfo > 0.1f)
+                            {
+                                gift.Gift.Activate(gameObject);
+                                gift.State = GiftState.active;
+                                gift.ActiveTime = gift.Gift.activeTime;
+                            }
+                            break;
+                        case GiftState.active:
+                            if (gift.ActiveTime > 0)
+                            {
+                                gift.ActiveTime -= Time.deltaTime;
+                            }
+                            else
+                            {
+                                gift.Gift.BeginCooldown(gameObject);
+                                gift.State = GiftState.cooldown;
+                                gift.CooldownTime = gift.Gift.cooldownTime;
+                            }
+                            break;
+                        case GiftState.cooldown:
+                            if (gift.CooldownTime > 0)
+                            {
+                                gift.CooldownTime -= Time.deltaTime;
+                            }
+                            else
+                            {
+                                gift.State = GiftState.ready;
+                            }
+                            break;
                     }
-                    break;
-                case GiftState.active:
-                    if (_activeTime > 0)
-                    {
-                        _activeTime -= Time.deltaTime;
-                    }
-                    else
-                    {
-
-                        _gift.BeginCooldown(gameObject);
-                        state = GiftState.cooldown;
-                        _cooldownTime = _gift.cooldownTime;
-                    }
-                    break;
-                case GiftState.cooldown:
-                    if (_cooldownTime > 0)
-                    {
-                        _cooldownTime -= Time.deltaTime;
-                    }
-                    else
-                    {
-                        state = GiftState.ready;
-                    }
-                    break;
+                }
             }
         }
 
-        public void OnGiftInputInfo(InputAction.CallbackContext ctx)
+        public void OnGiftA(InputAction.CallbackContext ctx)
         {
-            _inputInfo = ctx.ReadValue<float>();
+            Gifts[0].InputInfo = ctx.ReadValue<float>();
+        }
+
+        public void OnGiftB(InputAction.CallbackContext ctx)
+        {
+            Gifts[1].InputInfo = ctx.ReadValue<float>();
+        }
+
+        public void OnGiftC(InputAction.CallbackContext ctx)
+        {
+            Gifts[2].InputInfo = ctx.ReadValue<float>();
+        }
+
+        public void OnGiftD(InputAction.CallbackContext ctx)
+        {
+            Gifts[3].InputInfo = ctx.ReadValue<float>();
+        }
+
+        public void OnGiftE(InputAction.CallbackContext ctx)
+        {
+            Gifts[4].InputInfo = ctx.ReadValue<float>();
+        }
+
+        [Serializable]
+        public struct ActiveGift
+        {
+            public Gift Gift;
+            public float CooldownTime;
+            public float ActiveTime;
+            public float InputInfo;
+            public GiftState State;
         }
     }
 }

@@ -3,7 +3,7 @@ using Padrox.CharacterStats;
 
 namespace Padrox.Gifts
 {
-    [CreateAssetMenu(fileName = "SpeedBoostGift", menuName = "Gifts/Actives/SppedBoost")]
+    [CreateAssetMenu(fileName = "SpeedBoostGift", menuName = "Gifts/Actives/Speed Boost")]
     public class DoubleMoveSpeedGift : Gift
     {
         public float sm_Value = 2f;

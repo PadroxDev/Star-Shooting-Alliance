@@ -46,9 +46,45 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""ActiveGift1"",
+                    ""name"": ""ActiveGiftA"",
                     ""type"": ""Button"",
                     ""id"": ""726fd2b7-c77d-43e9-97c1-f83359650e85"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ActiveGiftB"",
+                    ""type"": ""Button"",
+                    ""id"": ""1764189f-e53d-4ba0-8a97-c60f6d4c4ec1"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ActiveGiftC"",
+                    ""type"": ""Button"",
+                    ""id"": ""00fe41a3-14d3-4330-b673-40c6474c2076"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ActiveGiftD"",
+                    ""type"": ""Button"",
+                    ""id"": ""750bbe53-4bb3-499f-9008-0bacb145a749"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ActiveGiftE"",
+                    ""type"": ""Button"",
+                    ""id"": ""d9bb6f77-7988-4e32-a91d-5a59f3b26b2b"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -173,7 +209,51 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""KBM"",
-                    ""action"": ""ActiveGift1"",
+                    ""action"": ""ActiveGiftA"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""168a2379-4d99-40d6-a744-12adc8b00542"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KBM"",
+                    ""action"": ""ActiveGiftB"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e2397ec8-2803-4b7d-b6ec-0206890b74d8"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KBM"",
+                    ""action"": ""ActiveGiftC"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b656979e-455c-49be-8a40-4fae401dd364"",
+                    ""path"": ""<Keyboard>/4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KBM"",
+                    ""action"": ""ActiveGiftD"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9be79d68-4da2-402d-a138-88b8ea9092a6"",
+                    ""path"": ""<Keyboard>/5"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KBM"",
+                    ""action"": ""ActiveGiftE"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -203,7 +283,11 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_LeftButtonClick = m_Player.FindAction("LeftButtonClick", throwIfNotFound: true);
-        m_Player_ActiveGift1 = m_Player.FindAction("ActiveGift1", throwIfNotFound: true);
+        m_Player_ActiveGiftA = m_Player.FindAction("ActiveGiftA", throwIfNotFound: true);
+        m_Player_ActiveGiftB = m_Player.FindAction("ActiveGiftB", throwIfNotFound: true);
+        m_Player_ActiveGiftC = m_Player.FindAction("ActiveGiftC", throwIfNotFound: true);
+        m_Player_ActiveGiftD = m_Player.FindAction("ActiveGiftD", throwIfNotFound: true);
+        m_Player_ActiveGiftE = m_Player.FindAction("ActiveGiftE", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -265,14 +349,22 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
     private IPlayerActions m_PlayerActionsCallbackInterface;
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_LeftButtonClick;
-    private readonly InputAction m_Player_ActiveGift1;
+    private readonly InputAction m_Player_ActiveGiftA;
+    private readonly InputAction m_Player_ActiveGiftB;
+    private readonly InputAction m_Player_ActiveGiftC;
+    private readonly InputAction m_Player_ActiveGiftD;
+    private readonly InputAction m_Player_ActiveGiftE;
     public struct PlayerActions
     {
         private @PlayerInputActions m_Wrapper;
         public PlayerActions(@PlayerInputActions wrapper) { m_Wrapper = wrapper; }
         public InputAction @Move => m_Wrapper.m_Player_Move;
         public InputAction @LeftButtonClick => m_Wrapper.m_Player_LeftButtonClick;
-        public InputAction @ActiveGift1 => m_Wrapper.m_Player_ActiveGift1;
+        public InputAction @ActiveGiftA => m_Wrapper.m_Player_ActiveGiftA;
+        public InputAction @ActiveGiftB => m_Wrapper.m_Player_ActiveGiftB;
+        public InputAction @ActiveGiftC => m_Wrapper.m_Player_ActiveGiftC;
+        public InputAction @ActiveGiftD => m_Wrapper.m_Player_ActiveGiftD;
+        public InputAction @ActiveGiftE => m_Wrapper.m_Player_ActiveGiftE;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -288,9 +380,21 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
                 @LeftButtonClick.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLeftButtonClick;
                 @LeftButtonClick.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLeftButtonClick;
                 @LeftButtonClick.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLeftButtonClick;
-                @ActiveGift1.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGift1;
-                @ActiveGift1.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGift1;
-                @ActiveGift1.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGift1;
+                @ActiveGiftA.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftA;
+                @ActiveGiftA.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftA;
+                @ActiveGiftA.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftA;
+                @ActiveGiftB.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftB;
+                @ActiveGiftB.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftB;
+                @ActiveGiftB.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftB;
+                @ActiveGiftC.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftC;
+                @ActiveGiftC.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftC;
+                @ActiveGiftC.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftC;
+                @ActiveGiftD.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftD;
+                @ActiveGiftD.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftD;
+                @ActiveGiftD.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftD;
+                @ActiveGiftE.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftE;
+                @ActiveGiftE.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftE;
+                @ActiveGiftE.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnActiveGiftE;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -301,9 +405,21 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
                 @LeftButtonClick.started += instance.OnLeftButtonClick;
                 @LeftButtonClick.performed += instance.OnLeftButtonClick;
                 @LeftButtonClick.canceled += instance.OnLeftButtonClick;
-                @ActiveGift1.started += instance.OnActiveGift1;
-                @ActiveGift1.performed += instance.OnActiveGift1;
-                @ActiveGift1.canceled += instance.OnActiveGift1;
+                @ActiveGiftA.started += instance.OnActiveGiftA;
+                @ActiveGiftA.performed += instance.OnActiveGiftA;
+                @ActiveGiftA.canceled += instance.OnActiveGiftA;
+                @ActiveGiftB.started += instance.OnActiveGiftB;
+                @ActiveGiftB.performed += instance.OnActiveGiftB;
+                @ActiveGiftB.canceled += instance.OnActiveGiftB;
+                @ActiveGiftC.started += instance.OnActiveGiftC;
+                @ActiveGiftC.performed += instance.OnActiveGiftC;
+                @ActiveGiftC.canceled += instance.OnActiveGiftC;
+                @ActiveGiftD.started += instance.OnActiveGiftD;
+                @ActiveGiftD.performed += instance.OnActiveGiftD;
+                @ActiveGiftD.canceled += instance.OnActiveGiftD;
+                @ActiveGiftE.started += instance.OnActiveGiftE;
+                @ActiveGiftE.performed += instance.OnActiveGiftE;
+                @ActiveGiftE.canceled += instance.OnActiveGiftE;
             }
         }
     }
@@ -321,6 +437,10 @@ public partial class @PlayerInputActions : IInputActionCollection2, IDisposable
     {
         void OnMove(InputAction.CallbackContext context);
         void OnLeftButtonClick(InputAction.CallbackContext context);
-        void OnActiveGift1(InputAction.CallbackContext context);
+        void OnActiveGiftA(InputAction.CallbackContext context);
+        void OnActiveGiftB(InputAction.CallbackContext context);
+        void OnActiveGiftC(InputAction.CallbackContext context);
+        void OnActiveGiftD(InputAction.CallbackContext context);
+        void OnActiveGiftE(InputAction.CallbackContext context);
     }
 }

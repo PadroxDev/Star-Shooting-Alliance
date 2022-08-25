@@ -35,20 +35,23 @@ namespace Padrox
             var playerSpawned = Instantiate(_playerPrefab, playerSpawn.transform.position, Quaternion.identity, transform);
             var enemySpawned = Instantiate(_enemyPrefab, enemySpawn.transform.position, Quaternion.identity, transform);
 
+            HealthBar playerHealthbar = GameObject.Find("PlayerHealthbar").GetComponent<HealthBar>();
+            HealthBar enemyHealthbar = GameObject.Find("EnemyHealthbar").GetComponent<HealthBar>();
+
             _playerStats = playerSpawned.GetComponent<PlayerStats>();
             _playerRb = playerSpawned.GetComponent<Rigidbody2D>();
             _playerBrain = playerSpawned.GetComponent<BrainComponent>();
             _playerGifts = playerSpawned.GetComponent<GiftsHolder>();
 
             _playerGifts.TriggerPassiveGifts();
-            _playerStats.Init();
+            _playerStats.Init(playerHealthbar);
             _playerBrain.SetEnemy(enemySpawned.transform);
             _playerRb.gravityScale = GravityScale * (1 - Mathf.Clamp01(_playerStats.GravityResistance.Value));
 
             _enemyStats = enemySpawned.GetComponent<EnemyStats>();
             _enemyAI = enemySpawned.GetComponent<EnemyAI>();
 
-            _enemyStats.Init();
+            _enemyStats.Init(enemyHealthbar);
             _enemyAI.SetTarget(playerSpawned.transform);
         }
 

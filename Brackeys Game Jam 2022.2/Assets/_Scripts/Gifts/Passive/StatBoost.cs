@@ -8,7 +8,7 @@ namespace Padrox.Gifts
         MoveSpeed = 0, // Common
         MaxHealth = 1,
         AttackDamage = 100, // Player
-        AttackSpeed = 101,
+        AttackRate = 101,
         ProjectileLifetime = 102,
         ProjectileSpeed = 103,
         ProjectilePerce = 104,
@@ -47,7 +47,7 @@ namespace Padrox.Gifts
                     case StatType.AttackDamage:
                         stats.AttackDamage.AddModifier(mod);
                         break;
-                    case StatType.AttackSpeed:
+                    case StatType.AttackRate:
                         stats.AttackRate.AddModifier(mod);
                         break;
                     case StatType.ProjectileLifetime:

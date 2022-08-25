@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Padrox.CharacterStats;
+using System;
 
 namespace Padrox
 {
@@ -14,6 +15,8 @@ namespace Padrox
         private float nextAttackTime = 0f;
 
         private PlayerStats _stats;
+
+        public Action<Transform> OnShoot;
 
         private void Awake()
         {
@@ -34,7 +37,8 @@ namespace Padrox
 
             Transform bulletTransform = Instantiate(_projectilePrefab, shootPoint, Quaternion.identity);
             bulletTransform.GetComponent<Projectile>().Setup(shootDir, (int)_stats.AttackDamage.Value,
-                _stats.ProjectileSpeed.Value, (int)_stats.ProjectilePerce.Value);
+                _stats.ProjectileSpeed.Value, (int)_stats.ProjectilePerce.Value, _stats.ProjectileScale.Value);
+            OnShoot?.Invoke(bulletTransform);
             Destroy(bulletTransform.gameObject, _stats.ProjectileLifetime.Value);
         }
     }

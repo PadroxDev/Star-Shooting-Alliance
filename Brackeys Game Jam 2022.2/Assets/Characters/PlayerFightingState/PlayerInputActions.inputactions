@@ -24,9 +24,45 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "ActiveGift1",
+                    "name": "ActiveGiftA",
                     "type": "Button",
                     "id": "726fd2b7-c77d-43e9-97c1-f83359650e85",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ActiveGiftB",
+                    "type": "Button",
+                    "id": "1764189f-e53d-4ba0-8a97-c60f6d4c4ec1",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ActiveGiftC",
+                    "type": "Button",
+                    "id": "00fe41a3-14d3-4330-b673-40c6474c2076",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ActiveGiftD",
+                    "type": "Button",
+                    "id": "750bbe53-4bb3-499f-9008-0bacb145a749",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ActiveGiftE",
+                    "type": "Button",
+                    "id": "d9bb6f77-7988-4e32-a91d-5a59f3b26b2b",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -151,7 +187,51 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "KBM",
-                    "action": "ActiveGift1",
+                    "action": "ActiveGiftA",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "168a2379-4d99-40d6-a744-12adc8b00542",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KBM",
+                    "action": "ActiveGiftB",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e2397ec8-2803-4b7d-b6ec-0206890b74d8",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KBM",
+                    "action": "ActiveGiftC",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b656979e-455c-49be-8a40-4fae401dd364",
+                    "path": "<Keyboard>/4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KBM",
+                    "action": "ActiveGiftD",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9be79d68-4da2-402d-a138-88b8ea9092a6",
+                    "path": "<Keyboard>/5",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KBM",
+                    "action": "ActiveGiftE",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

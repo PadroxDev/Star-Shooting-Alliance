@@ -15,7 +15,12 @@ namespace Padrox.CharacterStats
             currentHealth = (int)MaxHealth.Value;
         }
 
-        public void TakeDamage(int damage)
+        public virtual void Init(HealthBar healthBar)
+        {
+            Init();
+        }
+
+        public virtual void TakeDamage(int damage)
         {
             currentHealth = Mathf.Clamp(currentHealth - damage, 0, (int)MaxHealth.Value);
 

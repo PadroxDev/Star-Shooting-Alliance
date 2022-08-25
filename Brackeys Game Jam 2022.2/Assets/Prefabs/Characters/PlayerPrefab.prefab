@@ -127,10 +127,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6da4ce7cd299b44d82cad56f24b6af6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Gifts:
+  - Gift: {fileID: 11400000, guid: d8e4c07558a457d48a0f97fe0c9f5998, type: 2}
+    CooldownTime: 0
+    ActiveTime: 0
+    InputInfo: 0
+    State: 0
+  - Gift: {fileID: 11400000, guid: 8ab88fee2d4deed45999688ddba3b545, type: 2}
+    CooldownTime: 0
+    ActiveTime: 0
+    InputInfo: 0
+    State: 0
+  - Gift: {fileID: 11400000, guid: 9aa8a8fcaaaa05c4398fad765387d3f4, type: 2}
+    CooldownTime: 0
+    ActiveTime: 0
+    InputInfo: 0
+    State: 0
+  - Gift: {fileID: 11400000, guid: 564e10b7d7b2b9b4d96424653b64abb1, type: 2}
+    CooldownTime: 0
+    ActiveTime: 0
+    InputInfo: 0
+    State: 0
+  - Gift: {fileID: 0}
+    CooldownTime: 0
+    ActiveTime: 0
+    InputInfo: 0
+    State: 0
   passiveGifts:
   - {fileID: 11400000, guid: 24dcad1a1d55c794fa5ea98cbd06cf57, type: 2}
-  - {fileID: 11400000, guid: b3ab2cfb6f85db14897fe6447aeed62c, type: 2}
-  _gift: {fileID: 11400000, guid: d8e4c07558a457d48a0f97fe0c9f5998, type: 2}
+  - {fileID: 11400000, guid: 29fe7044fbbd29d4a9de0becd20dfc16, type: 2}
+  - {fileID: 11400000, guid: fb9b8d50f96f6b542851f3704a0b63ce, type: 2}
 --- !u!114 &6283305965719408908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,14 +188,16 @@ MonoBehaviour:
   MoveSpeed:
     BaseValue: 20
   AttackDamage:
-    BaseValue: 10
+    BaseValue: 30
   AttackRate:
-    BaseValue: 3
+    BaseValue: 9
   ProjectileLifetime:
     BaseValue: 5
   ProjectileSpeed:
     BaseValue: 5
   ProjectilePerce:
+    BaseValue: 1
+  ProjectileScale:
     BaseValue: 1
   GravityResistance:
     BaseValue: 1
@@ -245,8 +273,8 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2222088818423229737}
-        m_TargetAssemblyTypeName: Padrox.GiftsHolder, Assembly-CSharp
-        m_MethodName: OnGiftInputInfo
+        m_TargetAssemblyTypeName: Padrox.Gifts.GiftsHolder, Assembly-CSharp
+        m_MethodName: OnGiftA
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -258,6 +286,70 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 726fd2b7-c77d-43e9-97c1-f83359650e85
     m_ActionName: Player/ActiveGift1[/Keyboard/1]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2222088818423229737}
+        m_TargetAssemblyTypeName: Padrox.Gifts.GiftsHolder, Assembly-CSharp
+        m_MethodName: OnGiftB
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 1764189f-e53d-4ba0-8a97-c60f6d4c4ec1
+    m_ActionName: Player/ActiveGiftB[/Keyboard/2]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2222088818423229737}
+        m_TargetAssemblyTypeName: Padrox.Gifts.GiftsHolder, Assembly-CSharp
+        m_MethodName: OnGiftC
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 00fe41a3-14d3-4330-b673-40c6474c2076
+    m_ActionName: Player/ActiveGiftC[/Keyboard/3]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2222088818423229737}
+        m_TargetAssemblyTypeName: Padrox.Gifts.GiftsHolder, Assembly-CSharp
+        m_MethodName: OnGiftD
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 750bbe53-4bb3-499f-9008-0bacb145a749
+    m_ActionName: Player/ActiveGiftD[/Keyboard/4]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2222088818423229737}
+        m_TargetAssemblyTypeName: Padrox.Gifts.GiftsHolder, Assembly-CSharp
+        m_MethodName: OnGiftE
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: d9bb6f77-7988-4e32-a91d-5a59f3b26b2b
+    m_ActionName: Player/ActiveGiftE[/Keyboard/5]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: KBM
   m_DefaultActionMap: Player

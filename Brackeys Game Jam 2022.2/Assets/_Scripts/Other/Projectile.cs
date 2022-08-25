@@ -1,7 +1,5 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
 using Padrox.CharacterStats;
 using UnityEngine;
 
@@ -16,6 +14,9 @@ namespace Padrox
         public int Damage { get; private set; }
         public float Speed { get; private set; }
         public int Perce { get; private set; }
+        public float Scale { get; private set; }
+
+        public Action<Transform> OnHit;
 
         public List<Collider2D> TargetsHit { get; private set; }
 
@@ -23,15 +24,17 @@ namespace Padrox
 
         Rigidbody2D rb;
 
-        public void Setup(Vector3 shootDir, int damage, float speed, int perce)
+        public void Setup(Vector3 shootDir, int damage, float speed, int perce, float scale)
         {
             rb = GetComponent<Rigidbody2D>();
 
             Damage = damage;
             Speed = speed;
             Perce = perce;
+            Scale = scale;
 
             SetDirection(shootDir);
+            transform.localScale = new Vector3(1 * scale, 1 * scale, 1);
 
             TargetsHit = new List<Collider2D>();
         }
@@ -55,7 +58,7 @@ namespace Padrox
 
             EnemyStats enemyStats = collider.GetComponent<EnemyStats>();
             if (enemyStats == null || TargetsHit.Contains(collider)) return;
-
+            OnHit?.Invoke(transform);
             enemyStats.TakeDamage(Damage);
             Perce--;
             if (Perce < 0) Destroy(gameObject);
@@ -75,8 +78,7 @@ namespace Padrox
             Vector3 colliderPoint = collider.ClosestPoint(transform.position);
             Vector3 direction = colliderPoint - transform.position;
             RaycastHit2D hit = Physics2D.Raycast(transform.position, direction.normalized, direction.magnitude, whatIsBorder);
-            if (!hit) return;
-            Debug.Log("Passed");
+            if (!hit) Destroy(gameObject);
             Vector3 reflectDir = Vector3.Reflect(transform.right, hit.normal);
             Debug.DrawLine(transform.position, transform.position + reflectDir * 3f, Color.red, 3f);
             SetDirection(reflectDir.normalized);

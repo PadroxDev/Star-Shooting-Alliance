@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: The moonlight airflow of Mireille
   StatType: 0
-  sm_Value: 5
-  sm_ModType: 100
+  sm_Value: 0.05
+  sm_ModType: 300
