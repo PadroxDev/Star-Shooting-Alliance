@@ -27,13 +27,14 @@ namespace Padrox
             if (Time.time < nextAttackTime) return;
             nextAttackTime = Time.time + 1 / _stats.AttackRate.Value;
 
-            Vector3 mousePos = Mouse.current.position.ReadValue();
-            Vector3 shootPoint = transform.position + (mousePos - transform.position).normalized * _distanceWithBody;
-            Vector3 shootDir = (mousePos - shootPoint).normalized;
+            Vector2 mousePos = Mouse.current.position.ReadValue();
+            Vector3 mouseWorldPoint = Helpers.Camera.ScreenToWorldPoint(mousePos);
+            Vector3 shootDir = (mouseWorldPoint - transform.position).normalized;
+            Vector3 shootPoint = transform.position + shootDir * _distanceWithBody;
 
             Transform bulletTransform = Instantiate(_projectilePrefab, shootPoint, Quaternion.identity);
-
-            bulletTransform.GetComponent<Projectile>().Setup(shootDir, _stats.ProjectileSpeed.Value);
+            bulletTransform.GetComponent<Projectile>().Setup(shootDir, (int)_stats.AttackDamage.Value,
+                _stats.ProjectileSpeed.Value, (int)_stats.ProjectilePerce.Value);
             Destroy(bulletTransform.gameObject, _stats.ProjectileLifetime.Value);
         }
     }

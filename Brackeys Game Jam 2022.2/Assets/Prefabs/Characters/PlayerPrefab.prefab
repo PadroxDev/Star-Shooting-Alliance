@@ -164,13 +164,15 @@ MonoBehaviour:
   AttackDamage:
     BaseValue: 10
   AttackRate:
-    BaseValue: 1
+    BaseValue: 3
   ProjectileLifetime:
-    BaseValue: 4
+    BaseValue: 5
   ProjectileSpeed:
-    BaseValue: 2
+    BaseValue: 5
+  ProjectilePerce:
+    BaseValue: 1
   GravityResistance:
-    BaseValue: 0
+    BaseValue: 1
 --- !u!114 &7525796092782717049
 MonoBehaviour:
   m_ObjectHideFlags: 0
