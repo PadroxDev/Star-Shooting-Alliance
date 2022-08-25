@@ -16,4 +16,4 @@ MonoBehaviour:
   cooldownTime: 8
   activeTime: 4
   sm_Value: 20
-  sm_ModType: 300
+  sm_ModType: 100

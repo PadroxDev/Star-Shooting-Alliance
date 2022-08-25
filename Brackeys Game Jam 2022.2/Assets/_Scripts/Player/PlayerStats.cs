@@ -10,6 +10,7 @@ namespace Padrox.CharacterStats
         public CharacterStat ProjectileSpeed;
         public CharacterStat ProjectilePerce;
         public CharacterStat ProjectileScale;
+        public CharacterStat ProjectileBounces;
         public CharacterStat GravityResistance;
 
         private HealthBar _healthBar;

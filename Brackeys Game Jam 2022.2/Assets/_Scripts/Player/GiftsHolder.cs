@@ -33,39 +33,38 @@ namespace Padrox.Gifts
         {
             for (int i = 0; i < 5; i++)
             {
-                ActiveGift gift = Gifts[i];
-                if (gift.Gift != null)
+                if (Gifts[i].Gift != null)
                 {
-                    switch(gift.State)
+                    switch(Gifts[i].State)
                     {
                         case GiftState.ready:
-                            if (gift.InputInfo > 0.1f)
+                            if (Gifts[i].InputInfo > 0.1f)
                             {
-                                gift.Gift.Activate(gameObject);
-                                gift.State = GiftState.active;
-                                gift.ActiveTime = gift.Gift.activeTime;
+                                Gifts[i].Gift.Activate(gameObject);
+                                Gifts[i].State = GiftState.active;
+                                Gifts[i].ActiveTime = Gifts[i].Gift.activeTime;
                             }
                             break;
                         case GiftState.active:
-                            if (gift.ActiveTime > 0)
+                            if (Gifts[i].ActiveTime > 0)
                             {
-                                gift.ActiveTime -= Time.deltaTime;
+                                Gifts[i].ActiveTime -= Time.deltaTime;
                             }
                             else
                             {
-                                gift.Gift.BeginCooldown(gameObject);
-                                gift.State = GiftState.cooldown;
-                                gift.CooldownTime = gift.Gift.cooldownTime;
+                                Gifts[i].Gift.BeginCooldown(gameObject);
+                                Gifts[i].State = GiftState.cooldown;
+                                Gifts[i].CooldownTime = Gifts[i].Gift.cooldownTime;
                             }
                             break;
                         case GiftState.cooldown:
-                            if (gift.CooldownTime > 0)
+                            if (Gifts[i].CooldownTime > 0)
                             {
-                                gift.CooldownTime -= Time.deltaTime;
+                                Gifts[i].CooldownTime -= Time.deltaTime;
                             }
                             else
                             {
-                                gift.State = GiftState.ready;
+                                Gifts[i].State = GiftState.ready;
                             }
                             break;
                     }

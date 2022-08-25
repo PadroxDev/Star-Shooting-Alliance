@@ -39,9 +39,9 @@ namespace Padrox.Gifts
             projectileComponent.OnHit += ThunderLordImpact;
         }
 
-        public void ThunderLordImpact(Transform projectile)
+        public void ThunderLordImpact(Transform projectile, Transform enemyHit)
         {
-            Destroy(Instantiate(ThunderImpactPrefab, projectile.position, Quaternion.identity, projectile.transform), 3f);
+            Instantiate(ThunderImpactPrefab, projectile.position, Quaternion.identity, projectile.transform);
         }
     }
 }

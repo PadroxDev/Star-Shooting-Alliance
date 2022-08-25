@@ -26,7 +26,7 @@ namespace Padrox
         /// <param name="Direction"></param>
         public void MoveTo(Vector2 Direction)
         {
-            _rb.AddForce(Direction * _stats.MoveSpeed.Value, ForceMode2D.Force);
+            _rb.AddForce(Direction * Mathf.Clamp(_stats.MoveSpeed.Value, 0, Mathf.Infinity), ForceMode2D.Force);
         }
 
         public void Dash(Vector2 Direction, float Force)

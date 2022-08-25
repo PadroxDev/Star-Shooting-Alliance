@@ -148,7 +148,7 @@ MonoBehaviour:
     ActiveTime: 0
     InputInfo: 0
     State: 0
-  - Gift: {fileID: 0}
+  - Gift: {fileID: 11400000, guid: e9a3aa400ab0cd449aa9bef3e29aaf1e, type: 2}
     CooldownTime: 0
     ActiveTime: 0
     InputInfo: 0
@@ -192,13 +192,15 @@ MonoBehaviour:
   AttackRate:
     BaseValue: 9
   ProjectileLifetime:
-    BaseValue: 5
+    BaseValue: 10000
   ProjectileSpeed:
     BaseValue: 5
   ProjectilePerce:
-    BaseValue: 1
+    BaseValue: 3
   ProjectileScale:
     BaseValue: 1
+  ProjectileBounces:
+    BaseValue: 30
   GravityResistance:
     BaseValue: 1
 --- !u!114 &7525796092782717049

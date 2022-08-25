@@ -37,7 +37,8 @@ namespace Padrox
 
             Transform bulletTransform = Instantiate(_projectilePrefab, shootPoint, Quaternion.identity);
             bulletTransform.GetComponent<Projectile>().Setup(shootDir, (int)_stats.AttackDamage.Value,
-                _stats.ProjectileSpeed.Value, (int)_stats.ProjectilePerce.Value, _stats.ProjectileScale.Value);
+                _stats.ProjectileSpeed.Value, (int)_stats.ProjectilePerce.Value, _stats.ProjectileScale.Value,
+                (int)_stats.ProjectileBounces.Value);
             OnShoot?.Invoke(bulletTransform);
             Destroy(bulletTransform.gameObject, _stats.ProjectileLifetime.Value);
         }

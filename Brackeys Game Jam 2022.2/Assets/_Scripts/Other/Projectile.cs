@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Padrox.CharacterStats;
 using UnityEngine;
 
@@ -15,16 +16,15 @@ namespace Padrox
         public float Speed { get; private set; }
         public int Perce { get; private set; }
         public float Scale { get; private set; }
+        public int Bounces { get; private set; }
 
-        public Action<Transform> OnHit;
+        public Action<Transform, Transform> OnHit;
 
         public List<Collider2D> TargetsHit { get; private set; }
 
-        public int bounces { get; private set; } = 3;
-
         Rigidbody2D rb;
 
-        public void Setup(Vector3 shootDir, int damage, float speed, int perce, float scale)
+        public void Setup(Vector3 shootDir, int damage, float speed, int perce, float scale, int bounces)
         {
             rb = GetComponent<Rigidbody2D>();
 
@@ -32,6 +32,7 @@ namespace Padrox
             Speed = speed;
             Perce = perce;
             Scale = scale;
+            Bounces = bounces;
 
             SetDirection(shootDir);
             transform.localScale = new Vector3(1 * scale, 1 * scale, 1);
@@ -45,11 +46,11 @@ namespace Padrox
             
         }
 
-        private void OnTriggerEnter2D(Collider2D collider)
+        private async void OnTriggerEnter2D(Collider2D collider)
         {
             if (collider.tag == "Border")
             {
-                if (bounces > 0)
+                if (Bounces > 0)
                     Bounce(collider);
                 else
                     Destroy(gameObject);
@@ -58,11 +59,16 @@ namespace Padrox
 
             EnemyStats enemyStats = collider.GetComponent<EnemyStats>();
             if (enemyStats == null || TargetsHit.Contains(collider)) return;
-            OnHit?.Invoke(transform);
+            OnHit?.Invoke(transform, collider.transform);
             enemyStats.TakeDamage(Damage);
             Perce--;
             if (Perce < 0) Destroy(gameObject);
-            else TargetsHit.Add(collider);
+            else
+            {
+                TargetsHit.Add(collider);
+                await Task.Delay(1000);
+                TargetsHit.Remove(collider);
+            }
         }
 
         private void SetDirection(Vector2 direction)
@@ -74,7 +80,7 @@ namespace Padrox
 
         private void Bounce(Collider2D collider)
         {
-            bounces--;
+            Bounces--;
             Vector3 colliderPoint = collider.ClosestPoint(transform.position);
             Vector3 direction = colliderPoint - transform.position;
             RaycastHit2D hit = Physics2D.Raycast(transform.position, direction.normalized, direction.magnitude, whatIsBorder);
