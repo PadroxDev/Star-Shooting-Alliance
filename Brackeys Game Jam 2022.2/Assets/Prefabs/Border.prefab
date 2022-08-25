@@ -157,7 +157,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3785180977409178676}
   m_Layer: 0
-  m_Name: BorderPrefab
+  m_Name: Border
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
