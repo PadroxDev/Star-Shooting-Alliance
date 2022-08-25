@@ -200,7 +200,7 @@ MonoBehaviour:
   ProjectileScale:
     BaseValue: 1
   ProjectileBounces:
-    BaseValue: 30
+    BaseValue: 3
   GravityResistance:
     BaseValue: 1
 --- !u!114 &7525796092782717049
