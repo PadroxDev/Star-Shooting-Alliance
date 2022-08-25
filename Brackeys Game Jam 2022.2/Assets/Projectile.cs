@@ -1,50 +1,27 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Padrox
 {
     public class Projectile : MonoBehaviour
     {
+        public Vector3 ShootDir { get; private set; }
         public float Speed { get; private set; }
-        public Vector2 Direction { get; private set; }
 
-        Rigidbody2D _rb;
-        bool initialized;
-
-        void Awake()
+        public void Setup(Vector3 shootDir, float speed)
         {
-            _rb = GetComponent<Rigidbody2D>();
-        }
-
-        public void Init(Vector2 direction, float speed)
-        {
-            Direction = direction;
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            ShootDir = shootDir;
             Speed = speed;
-            initialized = true;
+
+            rb.AddForce(shootDir * speed, ForceMode2D.Impulse);
+            transform.eulerAngles = new Vector3(0, 0, Helpers.GetAngleFromVectorFloat(shootDir));
         }
 
-        void FixedUpdate()
+        private void OnTriggerEnter2D(Collider2D collider)
         {
-            if (!initialized) return;
-            Move();
-        }
-
-        private void Move()
-        {
-            _rb.AddForce(_rb.position + Direction * Speed, ForceMode2D.Force);
-            Quaternion toRotation = Quaternion.LookRotation(Vector3.forward, -Direction);
-            transform.rotation = toRotation;
-        }
-
-        private void OnCollisionEnter2D(Collision2D collision)
-        {
-            
-            if (collision.collider.tag == "Border")
+            if (collider.tag == "Border")
             {
                 Destroy(gameObject);
-                //    ContactPoint2D contactPoint = collision.GetContact(0);
-                //    transform.position = -contactPoint.point;
             }
         }
     }
