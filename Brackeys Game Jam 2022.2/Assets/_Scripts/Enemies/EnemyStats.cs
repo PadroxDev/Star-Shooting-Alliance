@@ -25,6 +25,7 @@ namespace Padrox.CharacterStats
             Debug.Log("The player won!");
             GetComponent<Collider2D>().enabled = false;
             GetComponent<EnemyAI>().enabled = false;
+            FightManager.Instance.Win();
         }
     }
 }

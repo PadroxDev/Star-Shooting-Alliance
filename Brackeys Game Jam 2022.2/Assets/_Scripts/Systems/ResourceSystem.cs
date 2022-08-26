@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Padrox.Allies;
 
 namespace Padrox
 {
@@ -11,6 +12,9 @@ namespace Padrox
     /// </summary>
     public class ResourceSystem : Singleton<ResourceSystem>
     {
+        public List<Ally> Allies { get; private set; }
+        private Dictionary<Rarity, List<Ally>> _alliesPerRarity;
+
         protected override void Awake()
         {
             base.Awake();
@@ -19,7 +23,10 @@ namespace Padrox
 
         private void AssembleResources()
         {
-
+            Allies = Resources.LoadAll<Ally>("Allies").ToList();
+            _alliesPerRarity = Allies.GroupBy(a => a.rarity).ToDictionary(x => x.Key, x => x.ToList());
         }
+
+        public Ally GetRandomAllyFromRarity(Rarity rarity) => _alliesPerRarity[rarity][Random.Range(0, _alliesPerRarity[rarity].Count)];
     }
 }

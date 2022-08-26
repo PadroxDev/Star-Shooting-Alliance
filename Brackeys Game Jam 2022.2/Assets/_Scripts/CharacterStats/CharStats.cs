@@ -30,6 +30,11 @@ namespace Padrox.CharacterStats
             }
         }
 
+        public virtual void Heal(int heal)
+        {
+            currentHealth = Mathf.Clamp(currentHealth + heal, 0, (int)MaxHealth.Value);
+        }
+
         public virtual void Die()
         {
             // Die in some way

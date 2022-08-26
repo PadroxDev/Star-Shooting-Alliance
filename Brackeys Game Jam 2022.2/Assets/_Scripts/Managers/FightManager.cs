@@ -23,9 +23,13 @@ namespace Padrox
         private EnemyStats _enemyStats;
         private EnemyAI _enemyAI;
 
+        public bool GameRunning { get; private set; }
+
         protected override void Awake()
         {
             base.Awake();
+
+            GameRunning = true;
 
             var playerSpawn = GameObject.FindGameObjectWithTag("PlayerSpawn");
             if (playerSpawn == null) Debug.LogError("No player spawn found");
@@ -43,9 +47,9 @@ namespace Padrox
             _playerBrain = playerSpawned.GetComponent<BrainComponent>();
             _playerGifts = playerSpawned.GetComponent<GiftsHolder>();
 
+            _playerStats.Init(playerHealthbar);
             InventorySystem.Instance.ActiveGiftsFromEquippedAllies(_playerGifts);
             _playerGifts.TriggerPassiveGifts();
-            _playerStats.Init(playerHealthbar);
             _playerBrain.SetEnemy(enemySpawned.transform);
             _playerRb.gravityScale = GravityScale * (1 - Mathf.Clamp01(_playerStats.GravityResistance.Value));
 
@@ -64,14 +68,14 @@ namespace Padrox
             }
         }
 
-        private void Win()
+        public void Win()
         {
-
+            GameRunning = false;
         }
 
-        private void Lost()
+        public void Lost()
         {
-
+            GameRunning = false;
         }
     }
 }

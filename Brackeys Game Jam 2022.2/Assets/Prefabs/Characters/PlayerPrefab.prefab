@@ -42,7 +42,6 @@ GameObject:
   - component: {fileID: 6871654114220022170}
   - component: {fileID: -713682404967476369}
   - component: {fileID: -6770820882807866348}
-  - component: {fileID: 7046488589145128723}
   - component: {fileID: 2222088818423229737}
   - component: {fileID: 6283305965719408908}
   - component: {fileID: 3730900820212306370}
@@ -98,23 +97,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98272303e9e2b454ab20bc7ddd23693f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &7046488589145128723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2374940295090521508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ce2160aae44c1e4cb02bb308c9e294e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _interactPoint: {fileID: 4464577030757632498}
-  _interactPointRadius: 0.5
-  _interactableMask:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!114 &2222088818423229737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127,8 +109,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6da4ce7cd299b44d82cad56f24b6af6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Gifts: []
-  passiveGifts: []
 --- !u!114 &6283305965719408908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,25 +136,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MaxHealth:
-    BaseValue: 1000
+    BaseValue: 500
   MoveSpeed:
-    BaseValue: 20
+    BaseValue: 15
   AttackDamage:
-    BaseValue: 30
+    BaseValue: 10
   AttackRate:
-    BaseValue: 9
+    BaseValue: 2
   ProjectileLifetime:
-    BaseValue: 10000
+    BaseValue: 20
   ProjectileSpeed:
-    BaseValue: 5
+    BaseValue: 4
   ProjectilePerce:
-    BaseValue: 3
+    BaseValue: 0
   ProjectileScale:
     BaseValue: 1
   ProjectileBounces:
-    BaseValue: 3
+    BaseValue: 0
   GravityResistance:
-    BaseValue: 1
+    BaseValue: 0
 --- !u!114 &7525796092782717049
 MonoBehaviour:
   m_ObjectHideFlags: 0

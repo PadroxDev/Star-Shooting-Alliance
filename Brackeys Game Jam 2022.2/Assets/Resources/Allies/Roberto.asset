@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Roberto
   m_EditorClassIdentifier: 
   name: Roberto
-  activeGift: {fileID: 0}
+  activeGift: {fileID: 11400000, guid: d8e4c07558a457d48a0f97fe0c9f5998, type: 2}
   passiveGifts:
-  - {fileID: 0}
-  - {fileID: 0}
-  sprite: {fileID: 0}
+  - {fileID: 11400000, guid: 24dcad1a1d55c794fa5ea98cbd06cf57, type: 2}
+  sprite: {fileID: 21300000, guid: 8273945676e0a004db152bfb788983ef, type: 3}
   rarity: 0
