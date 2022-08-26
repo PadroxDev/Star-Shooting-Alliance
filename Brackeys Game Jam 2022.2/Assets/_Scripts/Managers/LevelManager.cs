@@ -15,21 +15,19 @@ namespace Padrox
             scene.allowSceneActivation = false;
 
             _loaderCanvas.SetActive(true);
-
-            _animator.SetBool("Loading", true);
+            _animator.SetBool("isLoading", true);
 
             do
             {
                 
             } while (scene.progress < 0.9f);
 
-            _animator.SetBool("Loading", false);
+            await Task.Delay(2000);
 
-            return;
-
-            await Task.Delay(1600);
-
+            _animator.SetBool("isLoading", false);
             scene.allowSceneActivation = true;
+
+            await Task.Delay(2000);
             _loaderCanvas.SetActive(false);
         }
     }
