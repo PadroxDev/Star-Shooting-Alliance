@@ -4,6 +4,7 @@ using UnityEngine;
 using Padrox.CharacterStats;
 using UnityEngine.InputSystem;
 using Padrox.Gifts;
+using Cinemachine;
 
 namespace Padrox
 {
@@ -15,6 +16,9 @@ namespace Padrox
         private PlayerStats _playerPrefab;
         [SerializeField]
         private EnemyStats _enemyPrefab;
+
+        [SerializeField]
+        private CinemachineVirtualCamera _virtualCamera;
 
         private PlayerStats _playerStats;
         private Rigidbody2D _playerRb;
@@ -41,6 +45,8 @@ namespace Padrox
 
             HealthBar playerHealthbar = GameObject.Find("PlayerHealthbar").GetComponent<HealthBar>();
             HealthBar enemyHealthbar = GameObject.Find("EnemyHealthbar").GetComponent<HealthBar>();
+
+            _virtualCamera.Follow = playerSpawned.transform;
 
             _playerStats = playerSpawned.GetComponent<PlayerStats>();
             _playerRb = playerSpawned.GetComponent<Rigidbody2D>();

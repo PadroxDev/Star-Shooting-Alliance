@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Allie
   m_EditorClassIdentifier: 
   name: Allie
-  activeGift: {fileID: 0}
+  activeGift: {fileID: 11400000, guid: 564e10b7d7b2b9b4d96424653b64abb1, type: 2}
   passiveGifts:
   - {fileID: 11400000, guid: b3ab2cfb6f85db14897fe6447aeed62c, type: 2}
   - {fileID: 11400000, guid: bedae0c3654ccb7409e477f3d7e5e416, type: 2}

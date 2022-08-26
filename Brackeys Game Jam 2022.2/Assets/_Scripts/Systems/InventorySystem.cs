@@ -6,6 +6,7 @@ using Padrox.Gifts;
 
 namespace Padrox
 {
+    [DefaultExecutionOrder(-1)]
     public class InventorySystem : Singleton<InventorySystem>
     {
         [SerializeField]
