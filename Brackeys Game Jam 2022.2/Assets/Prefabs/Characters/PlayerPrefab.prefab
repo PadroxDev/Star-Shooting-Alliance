@@ -127,36 +127,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6da4ce7cd299b44d82cad56f24b6af6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Gifts:
-  - Gift: {fileID: 11400000, guid: d8e4c07558a457d48a0f97fe0c9f5998, type: 2}
-    CooldownTime: 0
-    ActiveTime: 0
-    InputInfo: 0
-    State: 0
-  - Gift: {fileID: 11400000, guid: 8ab88fee2d4deed45999688ddba3b545, type: 2}
-    CooldownTime: 0
-    ActiveTime: 0
-    InputInfo: 0
-    State: 0
-  - Gift: {fileID: 11400000, guid: 9aa8a8fcaaaa05c4398fad765387d3f4, type: 2}
-    CooldownTime: 0
-    ActiveTime: 0
-    InputInfo: 0
-    State: 0
-  - Gift: {fileID: 11400000, guid: 564e10b7d7b2b9b4d96424653b64abb1, type: 2}
-    CooldownTime: 0
-    ActiveTime: 0
-    InputInfo: 0
-    State: 0
-  - Gift: {fileID: 11400000, guid: e9a3aa400ab0cd449aa9bef3e29aaf1e, type: 2}
-    CooldownTime: 0
-    ActiveTime: 0
-    InputInfo: 0
-    State: 0
-  passiveGifts:
-  - {fileID: 11400000, guid: 24dcad1a1d55c794fa5ea98cbd06cf57, type: 2}
-  - {fileID: 11400000, guid: 29fe7044fbbd29d4a9de0becd20dfc16, type: 2}
-  - {fileID: 11400000, guid: fb9b8d50f96f6b542851f3704a0b63ce, type: 2}
+  Gifts: []
+  passiveGifts: []
 --- !u!114 &6283305965719408908
 MonoBehaviour:
   m_ObjectHideFlags: 0

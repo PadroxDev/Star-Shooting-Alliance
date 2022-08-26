@@ -14,19 +14,22 @@ namespace Padrox.Gifts
 
     public class GiftsHolder : MonoBehaviour
     {
-        public ActiveGift[] Gifts = new ActiveGift[5];
+        public ActiveGift[] Gifts { get; private set; }
 
-        [Space]
-
-        [SerializeField]
-        private List<PassiveGift> passiveGifts = new List<PassiveGift>();
+        public List<PassiveGift> PassiveGifts { get; private set; }
 
         public void TriggerPassiveGifts()
         {
-            for (int i = 0; i < passiveGifts.Count; i++)
+            for (int i = 0; i < PassiveGifts.Count; i++)
             {
-                passiveGifts[i].Activate(gameObject);
+                PassiveGifts[i].Activate(gameObject);
             }
+        }
+
+        void Awake()
+        {
+            Gifts = new ActiveGift[5];
+            PassiveGifts = new List<PassiveGift>();
         }
 
         void Update()
@@ -70,6 +73,16 @@ namespace Padrox.Gifts
                     }
                 }
             }
+        }
+
+        public void AddActiveGift(Gift gift, int index)
+        {
+            Gifts[index].Gift = gift;
+        }
+
+        public void AddPassiveGift(PassiveGift gift)
+        {
+            PassiveGifts.Add(gift);
         }
 
         public void OnGiftA(InputAction.CallbackContext ctx)

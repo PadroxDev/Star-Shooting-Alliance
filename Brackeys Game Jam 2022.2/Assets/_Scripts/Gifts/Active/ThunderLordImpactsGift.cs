@@ -18,7 +18,6 @@ namespace Padrox.Gifts
             PlayerStats stats = parent.GetComponent<PlayerStats>();
             stats.AttackRate.AddModifier(new StatModifier(AttackRateBonus, StatModType.PercentMult, this));
             stats.AttackDamage.AddModifier(new StatModifier(AttackDamageBonus, StatModType.Flat, this));
-            Debug.Log(stats.AttackDamage.Value);
 
             PlayerShootProjectiles shootComponent = parent.GetComponent<PlayerShootProjectiles>();
             shootComponent.OnShoot += AssignThunderLordCall;

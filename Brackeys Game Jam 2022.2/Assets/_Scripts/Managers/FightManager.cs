@@ -43,6 +43,7 @@ namespace Padrox
             _playerBrain = playerSpawned.GetComponent<BrainComponent>();
             _playerGifts = playerSpawned.GetComponent<GiftsHolder>();
 
+            InventorySystem.Instance.ActiveGiftsFromEquippedAllies(_playerGifts);
             _playerGifts.TriggerPassiveGifts();
             _playerStats.Init(playerHealthbar);
             _playerBrain.SetEnemy(enemySpawned.transform);
