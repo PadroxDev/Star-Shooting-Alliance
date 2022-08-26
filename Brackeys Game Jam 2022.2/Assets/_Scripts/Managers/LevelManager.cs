@@ -16,15 +16,16 @@ namespace Padrox
 
             _loaderCanvas.SetActive(true);
 
-            _animator.SetTrigger("Enter");
+            _animator.SetBool("Loading", true);
 
             do
             {
                 
             } while (scene.progress < 0.9f);
 
-            await Task.Delay(10000);
-            _animator.SetTrigger("Exit");
+            _animator.SetBool("Loading", false);
+
+            return;
 
             await Task.Delay(1600);
 
