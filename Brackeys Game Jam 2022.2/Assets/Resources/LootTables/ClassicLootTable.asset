@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d184de00840a9ca40b4fe849916c9f7b, type: 3}
-  m_Name: DefaultAlliesPull
+  m_Name: ClassicLootTable
   m_EditorClassIdentifier: 
   lootObjects:
   - lootObject: 0
-    weight: 35
+    weight: 40
   - lootObject: 1
-    weight: 30
+    weight: 34
   - lootObject: 2
-    weight: 24
+    weight: 20
   - lootObject: 3
-    weight: 10
+    weight: 5
   - lootObject: 4
     weight: 1
   totalWeight: 100

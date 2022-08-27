@@ -16,6 +16,7 @@ namespace Padrox.Allies
     public class Ally : ScriptableObject
     {
         public new string name;
+        public string description;
         public Gift activeGift;
         public PassiveGift[] passiveGifts = new PassiveGift[2];
         public Sprite sprite;

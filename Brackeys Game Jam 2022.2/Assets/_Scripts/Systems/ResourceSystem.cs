@@ -28,5 +28,6 @@ namespace Padrox
         }
 
         public Ally GetRandomAllyFromRarity(Rarity rarity) => _alliesPerRarity[rarity][Random.Range(0, _alliesPerRarity[rarity].Count)];
+        public Ally GetRandomAlly() => Allies[Random.Range(0, Allies.Count)];
     }
 }
