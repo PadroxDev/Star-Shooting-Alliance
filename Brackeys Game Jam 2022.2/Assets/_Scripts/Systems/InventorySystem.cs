@@ -4,6 +4,7 @@ using UnityEngine;
 using Padrox.Allies;
 using Padrox.Gifts;
 using System.Linq;
+using Padrox.Database;
 
 namespace Padrox
 {
@@ -18,9 +19,23 @@ namespace Padrox
 
         public Action OnAllyChangedCallback;
 
-        protected override void Awake()
+        [SerializeField] private string inventoryFilename;
+        [SerializeField] private string equippedFilename;
+
+        private void Start()
         {
-            base.Awake();
+            Inventory = FileHandler.ReadFromJSON<Ally>(inventoryFilename);
+            List<Ally> equippedAllies = FileHandler.ReadFromJSON<Ally>(equippedFilename);
+            EquippedAllies = new Ally[5];
+            for (int i = 0; i < 5; i++)
+            {
+                if (equippedAllies.Count > i)
+                {
+                    EquippedAllies[i] = equippedAllies[i];
+                }
+            }
+            OnAllyChangedCallback?.Invoke();
+            InventoryUI.Instance.UpdateEquippedUI();
         }
 
         public bool AddAlly(Ally ally)
@@ -99,6 +114,12 @@ namespace Padrox
                 }
             }
             return true;
+        }
+
+        protected override void OnApplicationQuit()
+        {
+            FileHandler.SaveToJSON<Ally>(Inventory, inventoryFilename);
+            FileHandler.SaveToJSON<Ally>(EquippedAllies.ToList(), equippedFilename);
         }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Linq;
 
 namespace Padrox
 {
@@ -30,12 +31,13 @@ namespace Padrox
 
         InventorySlot focus;
 
-        private void Start()
+        protected override void Awake()
         {
+            base.Awake();
+            AssembleRarityColors();
+
             _inventorySystem = InventorySystem.Instance;
             _inventorySystem.OnAllyChangedCallback += UpdateUI;
-
-            AssembleRarityColors();
 
             _slots = slotsParent.GetComponentsInChildren<InventorySlot>();
         }
@@ -111,6 +113,31 @@ namespace Padrox
             UpdateEquipButton();
         }
 
+        public void ClearEquippedUI()
+        {
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                _slots[i].Equipped = false;
+                _slots[i].UpdateTick();
+            }
+        }
+
+        public void UpdateEquippedUI()
+        {
+            List<Ally> toEquip = _inventorySystem.EquippedAllies.ToList();
+
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                if (_slots[i].ally == null) break;
+                if (toEquip.Contains(_slots[i].ally))
+                {
+                    toEquip.Remove(_slots[i].ally);
+                    _slots[i].Equipped = true;
+                    _slots[i].UpdateTick();
+                }
+            }
+        }
+
         void UpdateEquipButton()
         {
             if (focus == null) return;
@@ -126,6 +153,8 @@ namespace Padrox
             }
             _inventorySystem.RemoveAlly(focus.ally);
             ResetFocus();
+            ClearEquippedUI();
+            UpdateEquippedUI();
         }
     }
 }

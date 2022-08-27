@@ -138,9 +138,9 @@ MonoBehaviour:
   MaxHealth:
     BaseValue: 500
   MoveSpeed:
-    BaseValue: 20
+    BaseValue: 500
   AttackDamage:
-    BaseValue: 10
+    BaseValue: 1000
   AttackRate:
     BaseValue: 4
   ProjectileLifetime:

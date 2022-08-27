@@ -9,9 +9,10 @@ namespace Padrox
     {
         [SerializeField] private TextMeshProUGUI _text;
 
-        void Start()
+        void Awake()
         {
             PlayerData.Instance.OnGoldUpdate += UpdateGoldValue;
+            PlayerData.Instance.UpdateGold();
         }
 
         void UpdateGoldValue(int value)

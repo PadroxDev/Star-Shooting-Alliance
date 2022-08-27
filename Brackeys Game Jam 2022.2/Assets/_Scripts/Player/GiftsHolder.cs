@@ -22,7 +22,9 @@ namespace Padrox.Gifts
         {
             for (int i = 0; i < PassiveGifts.Count; i++)
             {
-                PassiveGifts[i].Activate(gameObject);
+
+                if (PassiveGifts[i] != null)
+                    PassiveGifts[i].Activate(gameObject);
             }
         }
 
@@ -30,7 +32,8 @@ namespace Padrox.Gifts
         {
             for (int i = 0; i < PassiveGifts.Count; i++)
             {
-                PassiveGifts[i].Deactivate(gameObject);
+                if (PassiveGifts[i] != null)
+                    PassiveGifts[i].Deactivate(gameObject);
             }
         }
 

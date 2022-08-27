@@ -1,17 +1,23 @@
-using System.Collections;
-using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using Padrox.CharacterStats;
 using UnityEngine.InputSystem;
 using Padrox.Gifts;
 using Cinemachine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using TMPro;
 
 namespace Padrox
 {
     public class FightManager : Singleton<FightManager>
     {
         [SerializeField] private float GravityScale = 1f;
+        [SerializeField] private int CompletionReward = 25;
+
+        [SerializeField] private TextMeshProUGUI _resultText;
+        [SerializeField] private Color wonColor;
+        [SerializeField] private Color lostColor;
 
         [Header("Player & Enemy Prefabs"), SerializeField]
         private PlayerStats _playerPrefab;
@@ -85,17 +91,38 @@ namespace Padrox
             _playerGifts.DeactivatePassiveGifts();
         }
 
-        public void Win()
+        private void ShowResultText(string text)
         {
-            PlayerData.Instance.Add(300);
-            DeactivatePassiveGifts();
-            GameRunning = false;
+            _resultText.enabled = true;
+            _resultText.text = text;
+            _resultText.color = text == "You won!" ? wonColor : lostColor;
+            
         }
 
-        public void Lost()
+        public async void Win()
+        {
+            int nextLevelIndex = SceneManager.GetActiveScene().buildIndex + 1;
+            bool firstCompletion = PlayerPrefs.GetInt("LevelReached", 0) < nextLevelIndex; // Is it the first time completed?
+            if (firstCompletion)
+            {
+                CompletionReward = Mathf.RoundToInt(CompletionReward * 1.5f); // More money if it is the first time completed
+                PlayerPrefs.SetInt("LevelReached", nextLevelIndex); // Enable the next level
+            }
+            PlayerData.Instance.Add(CompletionReward); // Give money
+            DeactivatePassiveGifts();
+            GameRunning = false;
+            ShowResultText("You won!");
+            await Task.Delay(5000);
+            LevelManager.Instance.LoadScene("Menu");
+        }
+
+        public async void Lost()
         {
             DeactivatePassiveGifts();
             GameRunning = false;
+            ShowResultText("You lost!");
+            await Task.Delay(5000);
+            LevelManager.Instance.LoadScene("Menu"); // Go back to the menu
         }
     }
 }

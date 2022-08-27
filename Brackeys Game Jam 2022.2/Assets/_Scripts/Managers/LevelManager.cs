@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Padrox
 {
@@ -8,6 +9,18 @@ namespace Padrox
     {
         [SerializeField] private GameObject _loaderCanvas;
         [SerializeField] private Animator _animator;
+
+        [SerializeField] private Button[] _levelButtons;
+
+        private void Start()
+        {
+            int levelReached = PlayerPrefs.GetInt("LevelReached", 1);
+
+            for(int i = levelReached; i < _levelButtons.Length; i++)
+            {
+                _levelButtons[i].interactable = false;
+            }
+        }
 
         public async void LoadScene(string sceneName)
         {

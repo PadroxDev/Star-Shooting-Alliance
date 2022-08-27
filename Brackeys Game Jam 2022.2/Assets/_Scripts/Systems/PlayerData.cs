@@ -6,6 +6,7 @@ using Padrox.CharacterStats;
 
 namespace Padrox
 {
+    [DefaultExecutionOrder(-1)]
     public class PlayerData : Singleton<PlayerData>
     {
         public int Gold { get; private set; } = 0;
@@ -14,9 +15,16 @@ namespace Padrox
 
         public Action<int> OnGoldUpdate;
 
-        private void Start()
+        protected override void Awake()
         {
-            OnGoldUpdate?.Invoke(Gold);
+            base.Awake();   
+            Gold = PlayerPrefs.GetInt("Gold", 0);
+        }
+
+        protected override void OnApplicationQuit()
+        {
+            base.OnApplicationQuit();
+            PlayerPrefs.SetInt("Gold", Gold);
         }
 
         public void Add(int amount)
@@ -50,6 +58,11 @@ namespace Padrox
             Rarity rarity = dropRates.Roll().lootObject;
             Ally ally = ResourceSystem.Instance.GetRandomAllyFromRarity(rarity);
             InventorySystem.Instance.AddAlly(ally);
+        }
+
+        public void UpdateGold()
+        {
+            OnGoldUpdate?.Invoke(Gold);
         }
     }
 }
