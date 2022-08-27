@@ -1,9 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Padrox.Allies;
-using Padrox.CharacterStats;
 using Padrox.Gifts;
-using System;
 
 namespace Padrox
 {
@@ -12,17 +11,17 @@ namespace Padrox
     {
         public int MaxSlots { get; private set; } = 60;
 
-        public List<Ally> Inventory { get; private set; }
+        public List<Ally> Inventory { get; private set; } = new List<Ally>();
 
-        public Ally[] EquippedAllies { get; private set; }
+        public Ally[] EquippedAllies { get; private set; } = new Ally[5];
 
         public Action OnAllyChangedCallback;
 
         protected override void Awake()
         {
+            Debug.Log("Playing Awake");
             base.Awake();
-            Inventory = new List<Ally>();
-            EquippedAllies = new Ally[5];
+            Debug.Log("Script living...");
         }
 
         public bool AddAlly(Ally ally)
@@ -87,8 +86,9 @@ namespace Padrox
 
         public bool ActiveGiftsFromEquippedAllies(GiftsHolder holder)
         {
-            for (int i = 0; i < MaxSlots; i++)
+            for (int i = 0; i < 5; i++)
             {
+                Debug.Log(EquippedAllies.Length);
                 Ally ally = EquippedAllies[i];
                 if (ally != null)
                 {

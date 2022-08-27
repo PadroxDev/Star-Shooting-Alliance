@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Padrox.Allies;
+using Padrox.CharacterStats;
 
 namespace Padrox
 {

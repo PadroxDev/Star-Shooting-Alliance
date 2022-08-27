@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Allie
   m_EditorClassIdentifier: 
   name: Allie
-  description: '- Active: Medicinal Madness    Allie Heals the player by 30% of missing
-    health - Passive: Health Augment    Increases Player''s maxhealth by 30% - Passive:
-    Healing Benediction    Recover 1% of your maximum health each second - Passive:
-    Gravity Pool    Gives the player 20% of gravity resistance'
+  description: "\u2022 Active: Medicinal Madness    Allie Heals the player by 30%
+    of missing health \u2022 Passive: Health Augment    Increases Player's maxhealth
+    by 30% \u2022 Passive: Healing Benediction    Recover 1% of your maximum health
+    each second \u2022 Passive: Gravity Pool    Gives the player 20% of gravity resistance"
   activeGift: {fileID: 11400000, guid: 564e10b7d7b2b9b4d96424653b64abb1, type: 2}
   passiveGifts:
   - {fileID: 11400000, guid: b3ab2cfb6f85db14897fe6447aeed62c, type: 2}

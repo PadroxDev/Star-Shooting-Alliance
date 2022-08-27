@@ -2,12 +2,15 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Padrox.Allies;
+using Padrox.CharacterStats;
 
 namespace Padrox
 {
     public class PlayerData : Singleton<PlayerData>
     {
         public int Gold { get; private set; } = 0;
+
+        public CharacterStat IncomeMultiplicator { get; private set; } = new CharacterStat(1);
 
         public Action<int> OnGoldUpdate;
 
@@ -18,7 +21,7 @@ namespace Padrox
 
         public void Add(int amount)
         {
-            Gold += amount;
+            Gold += Mathf.RoundToInt(amount * Mathf.Clamp(IncomeMultiplicator.Value, 1, Mathf.Infinity));
             OnGoldUpdate?.Invoke(Gold);
         }
 
@@ -37,7 +40,7 @@ namespace Padrox
         {
             if (Keyboard.current.spaceKey.isPressed)
             {
-                Add(Mathf.RoundToInt(1000 * Time.deltaTime));
+                Add(Mathf.RoundToInt(100000 * Time.deltaTime));
             }
         }
 

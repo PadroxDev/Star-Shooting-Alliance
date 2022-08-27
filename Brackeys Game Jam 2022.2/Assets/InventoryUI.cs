@@ -1,8 +1,6 @@
 using Padrox.Allies;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
 
@@ -80,15 +78,6 @@ namespace Padrox
             _rarityText.color = Color.white;
             _descriptionText.text = "";
             _focusPanel.SetActive(false);
-        }
-
-        private void Update()
-        {
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
-            {
-                Ally ally = ResourceSystem.Instance.GetRandomAlly();
-                _inventorySystem.AddAlly(ally);
-            }
         }
 
         private void AssembleRarityColors()

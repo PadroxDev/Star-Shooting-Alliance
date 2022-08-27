@@ -54,6 +54,7 @@ namespace Padrox
             _playerGifts = playerSpawned.GetComponent<GiftsHolder>();
 
             _playerStats.Init(playerHealthbar);
+            Debug.Log(InventorySystem.Instance.EquippedAllies[0]);
             InventorySystem.Instance.ActiveGiftsFromEquippedAllies(_playerGifts);
             _playerGifts.TriggerPassiveGifts();
             _playerBrain.SetEnemy(enemySpawned.transform);
@@ -74,13 +75,21 @@ namespace Padrox
             }
         }
 
+        private void DeactivatePassiveGifts()
+        {
+            _playerGifts.DeactivatePassiveGifts();
+        }
+
         public void Win()
         {
+            PlayerData.Instance.Add(300);
+            DeactivatePassiveGifts();
             GameRunning = false;
         }
 
         public void Lost()
         {
+            DeactivatePassiveGifts();
             GameRunning = false;
         }
     }

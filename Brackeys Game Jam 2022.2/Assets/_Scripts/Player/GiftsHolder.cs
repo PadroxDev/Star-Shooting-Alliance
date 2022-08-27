@@ -26,6 +26,14 @@ namespace Padrox.Gifts
             }
         }
 
+        public void DeactivatePassiveGifts()
+        {
+            for (int i = 0; i < PassiveGifts.Count; i++)
+            {
+                PassiveGifts[i].Deactivate(gameObject);
+            }
+        }
+
         void Awake()
         {
             Gifts = new ActiveGift[5];
