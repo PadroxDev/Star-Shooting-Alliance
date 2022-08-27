@@ -143,7 +143,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 200}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 143205
+  controlID: 2336
 --- !u!114 &4
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -163,8 +163,8 @@ MonoBehaviour:
     y: 0
     width: 430
     height: 873
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 221}
+  m_MaxSize: {x: 4001, y: 4021}
   m_ActualView: {fileID: 5}
   m_Panes:
   - {fileID: 5}
@@ -201,23 +201,23 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 72650700
+      m_SelectedIDs: fa630000
       m_LastClickedID: 0
-      m_ExpandedIDs: 2ae3faff9ceffaffbaf4faff142efbffe238fbff9447fbffe84efbff1252fbffa253fbff225dfbff7c70fbffda97fbffd4d5fbffb640fcffb241fcff1a4cfcffc851fcff2c72fcff2e72fcff3072fcffd072fcffd472fcffd872fcff9e8bfcffe88efcff8491fcff7098fcff78a7fcffa0bbfcff42c7fcff2ac9fcff08d0fcff9ed1fcff4451fdffc859fdff70fdfdff960ffeffae4cfeff364dfeff3c4efeff5254feffec66feff3aa1ffff04cbffff1ad7ffffacdbffff10deffff40f6ffff9af6fffff6f6ffff4ef7ffffaaf7ffff02f8ffff7cf9ffff0cfbfffff4ffffff065700000e570000165700001e57000056570000625700006c5700007c570000a8570000d0570000f65700002c58000042580000f6220300003103000e310300d64c0400dc4c0400be4e0400f84e04003c4f0400705004003251040072520400a0520400e4530400f653040012540400f2550400da560400805704003a5804002059040076590400fe590400525a04004a5b04009a5b0400f25b04004e6f05005c6f050024c8050032c805002efe05003cfe0500582206006622060036340600623c0600b8680600e483060016a0060024a00600762d0700842d07000a2e0700184807002264070030640700
+      m_ExpandedIDs: 0cfbffff
       m_RenameOverlay:
         m_UserAcceptedRename: 0
-        m_Name: EnemyPrefab(Clone)
-        m_OriginalName: EnemyPrefab(Clone)
+        m_Name: 
+        m_OriginalName: 
         m_EditFieldRect:
           serializedVersion: 2
           x: 0
           y: 0
           width: 0
           height: 0
-        m_UserData: -315936
+        m_UserData: 0
         m_IsWaitingForDelay: 0
         m_IsRenaming: 0
-        m_OriginalEventType: 0
+        m_OriginalEventType: 11
         m_IsRenamingFilename: 0
         m_ClientGUIView: {fileID: 4}
       m_SearchString: 
@@ -246,8 +246,8 @@ MonoBehaviour:
     y: 873
     width: 430
     height: 434
-  m_MinSize: {x: 100, y: 100}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 101, y: 121}
+  m_MaxSize: {x: 4001, y: 4021}
   m_ActualView: {fileID: 7}
   m_Panes:
   - {fileID: 7}
@@ -325,8 +325,8 @@ MonoBehaviour:
     y: 0
     width: 1147
     height: 717
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 221}
+  m_MaxSize: {x: 4001, y: 4021}
   m_ActualView: {fileID: 10}
   m_Panes:
   - {fileID: 10}
@@ -580,9 +580,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: 477.03714, y: 237.88383, z: -11.281769}
+    m_Target: {x: 396.73016, y: 144.83055, z: -14.227063}
     speed: 2
-    m_Value: {x: 470.21655, y: 241.9353, z: -11.406283}
+    m_Value: {x: 396.73016, y: 144.83055, z: -14.227063}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -633,9 +633,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 264.25388
+    m_Target: 582.08057
     speed: 2
-    m_Value: 276.70563
+    m_Value: 582.08057
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -828,8 +828,8 @@ MonoBehaviour:
     y: 717
     width: 1147
     height: 590
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 221}
+  m_MaxSize: {x: 4001, y: 4021}
   m_ActualView: {fileID: 2}
   m_Panes:
   - {fileID: 2}
@@ -950,7 +950,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: e0620000
     m_LastClickedID: 25312
-    m_ExpandedIDs: ffffffff00000000ac550000ae550000b0550000b2550000b4550000b6550000b8550000ba550000bc550000be550000c0550000c2550000c6550000c8550000ca550000cc550000d0550000d2550000d4550000d6550000d8550000da550000dc550000de550000e0550000e2550000e4550000e65500005a56000062560000cc560000c85d0500
+    m_ExpandedIDs: ffffffff000000000a6500000c6500000e65000010650000126500001465000016650000186500001a6500001c6500001e65000020650000226500002465000026650000286500002a6500002c6500002e65000030650000326500003465000036650000386500003a6500003c6500003e65000040650000426500004465000046650000486500004a650000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -975,10 +975,10 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_AssetTreeState:
-    scrollPos: {x: 0, y: 772}
-    m_SelectedIDs: 72650700
-    m_LastClickedID: 484722
-    m_ExpandedIDs: ffffffff00000000ac550000ae550000b0550000b2550000b4550000b6550000b8550000ba550000bc550000be550000c0550000c2550000c6550000c8550000ca550000cc550000d0550000d2550000d4550000d6550000d8550000da550000dc550000de550000e0550000e2550000e4550000e6550000505600005a5600005c56000062560000cc560000
+    scrollPos: {x: 0, y: 568}
+    m_SelectedIDs: fa630000
+    m_LastClickedID: 25594
+    m_ExpandedIDs: ffffffff000000000a6500000c6500000e65000010650000126500001465000016650000186500001a6500001c6500001e65000020650000226500002465000026650000286500002a6500002c6500002e65000030650000326500003465000036650000386500003a6500003c6500003e65000040650000426500004465000046650000486500004a650000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1003,8 +1003,8 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: 72650700
-    m_LastClickedInstanceID: 484722
+    m_SelectedInstanceIDs: fa630000
+    m_LastClickedInstanceID: 25594
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: c6230000
     m_RenameOverlay:
@@ -1053,8 +1053,8 @@ MonoBehaviour:
     y: 0
     width: 510
     height: 1307
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 71}
+  m_MaxSize: {x: 4001, y: 4021}
   m_ActualView: {fileID: 17}
   m_Panes:
   - {fileID: 17}

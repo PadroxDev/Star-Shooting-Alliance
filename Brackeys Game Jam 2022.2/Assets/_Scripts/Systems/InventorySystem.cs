@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Padrox.Allies;
 using Padrox.Gifts;
+using System.Linq;
 
 namespace Padrox
 {
@@ -19,9 +20,7 @@ namespace Padrox
 
         protected override void Awake()
         {
-            Debug.Log("Playing Awake");
             base.Awake();
-            Debug.Log("Script living...");
         }
 
         public bool AddAlly(Ally ally)
@@ -49,6 +48,7 @@ namespace Padrox
 
         public bool EquipAlly(Ally ally)
         {
+            if (EquippedAllies.Contains(ally)) return false;
             for (int i = 0; i < 5; i++)
             {
                 if (EquippedAllies[i] == null)
@@ -88,7 +88,6 @@ namespace Padrox
         {
             for (int i = 0; i < 5; i++)
             {
-                Debug.Log(EquippedAllies.Length);
                 Ally ally = EquippedAllies[i];
                 if (ally != null)
                 {

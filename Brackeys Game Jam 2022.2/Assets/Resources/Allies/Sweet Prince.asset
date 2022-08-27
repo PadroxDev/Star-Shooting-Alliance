@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fb875c80b0986b4b89fdbb84fa9ea48, type: 3}
   m_Name: Sweet Prince
   m_EditorClassIdentifier: 
-  name: 
+  name: Sweet Prince
   description: 
   activeGift: {fileID: 0}
   passiveGifts:

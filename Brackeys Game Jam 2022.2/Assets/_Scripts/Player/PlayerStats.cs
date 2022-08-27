@@ -20,7 +20,6 @@ namespace Padrox.CharacterStats
             base.Init();
             _healthBar = healthbar;
             _healthBar.UpdateHealthBar(currentHealth, MaxHealth.Value);
-            TakeDamage(Mathf.RoundToInt(currentHealth * 0.8f));
         }
 
         public override void TakeDamage(int damage)

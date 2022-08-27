@@ -5,6 +5,7 @@ using Padrox.CharacterStats;
 using UnityEngine.InputSystem;
 using Padrox.Gifts;
 using Cinemachine;
+using UnityEngine.UI;
 
 namespace Padrox
 {
@@ -16,6 +17,9 @@ namespace Padrox
         private PlayerStats _playerPrefab;
         [SerializeField]
         private EnemyStats _enemyPrefab;
+
+        [SerializeField]
+        private Image _enemyHealthbarIcon;
 
         [SerializeField]
         private CinemachineVirtualCamera _virtualCamera;
@@ -54,7 +58,6 @@ namespace Padrox
             _playerGifts = playerSpawned.GetComponent<GiftsHolder>();
 
             _playerStats.Init(playerHealthbar);
-            Debug.Log(InventorySystem.Instance.EquippedAllies[0]);
             InventorySystem.Instance.ActiveGiftsFromEquippedAllies(_playerGifts);
             _playerGifts.TriggerPassiveGifts();
             _playerBrain.SetEnemy(enemySpawned.transform);
@@ -65,6 +68,8 @@ namespace Padrox
 
             _enemyStats.Init(enemyHealthbar);
             _enemyAI.SetTarget(playerSpawned.transform);
+
+            _enemyHealthbarIcon.sprite = enemySpawned.GetComponent<SpriteRenderer>().sprite;
         }
 
         private void Update()
