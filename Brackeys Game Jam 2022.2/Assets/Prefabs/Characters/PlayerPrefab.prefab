@@ -108,7 +108,7 @@ MonoBehaviour:
   MoveSpeed:
     BaseValue: 20
   AttackDamage:
-    BaseValue: 30
+    BaseValue: 25
   AttackRate:
     BaseValue: 4
   ProjectileLifetime:
@@ -118,7 +118,7 @@ MonoBehaviour:
   ProjectilePerce:
     BaseValue: 0
   ProjectileScale:
-    BaseValue: 2
+    BaseValue: 1.5
   ProjectileBounces:
     BaseValue: 0
   GravityResistance:

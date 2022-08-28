@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: WhichQueen
   m_EditorClassIdentifier: 
   name: Witch Queen
-  description: She will poison you
-  activeGift: {fileID: 0}
+  description: The bounciness queen
+  activeGift: {fileID: 11400000, guid: 71894ec2c1d8261439820877728bc354, type: 2}
   passiveGifts:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: fee50df719ecb6c4ebee14c5c5b977d5, type: 2}
   sprite: {fileID: -940407471, guid: 66d1cae6c75566249be8ef9a6516d73f, type: 3}
   rarity: 4

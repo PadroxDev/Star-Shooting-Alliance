@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Civil Knight
   description: 
-  activeGift: {fileID: 0}
+  activeGift: {fileID: 11400000, guid: 17d3118b9f756fe45bbc6b7c89276bfd, type: 2}
   passiveGifts:
   - {fileID: 0}
   - {fileID: 0}

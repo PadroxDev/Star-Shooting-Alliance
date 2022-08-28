@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Apprentice Magician
   description: 
-  activeGift: {fileID: 0}
+  activeGift: {fileID: 11400000, guid: 8169d313186c5924d86c0cb0e5d6b6fe, type: 2}
   passiveGifts:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 9a6e1ab126737ad4ea202f10ba9b88d5, type: 2}
+  - {fileID: 11400000, guid: 37fdbdb14d70e3447a6a1b7378ba39d2, type: 2}
   sprite: {fileID: 21300000, guid: b8a6fdf65e99409479c4fbad6813e707, type: 3}
   rarity: 1

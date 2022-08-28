@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8fb875c80b0986b4b89fdbb84fa9ea48, type: 3}
-  m_Name: Midas King
+  m_Name: Prison Warden
   m_EditorClassIdentifier: 
-  name: King Midas
-  description: "\u2022 Passive: Midas' Touch   Increase all income by 50%."
-  activeGift: {fileID: 0}
+  name: Prison Warden
+  description: 
+  activeGift: {fileID: 11400000, guid: cfab6b8afa59d7a44868b120397717e7, type: 2}
   passiveGifts:
-  - {fileID: 11400000, guid: 0560fd46e9217bf4e9b0ea7b3db8cdea, type: 2}
-  - {fileID: 0}
-  sprite: {fileID: 21300000, guid: da9dee9ee67f54d4694ef26d95a607a3, type: 3}
-  rarity: 4
+  - {fileID: 11400000, guid: df0849c8f927baa4cabf6fc39baa4d3e, type: 2}
+  - {fileID: 11400000, guid: 2f9b4d08526efa94b9924fe5cb1dd0c5, type: 2}
+  sprite: {fileID: 21300000, guid: ff106f3d5703e8746af708a6d4ab7791, type: 3}
+  rarity: 1

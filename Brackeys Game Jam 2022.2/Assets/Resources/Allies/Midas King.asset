@@ -10,13 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8fb875c80b0986b4b89fdbb84fa9ea48, type: 3}
-  m_Name: Heaven's King
+  m_Name: Midas King
   m_EditorClassIdentifier: 
-  name: Heaven's King
-  description: 
-  activeGift: {fileID: 0}
+  name: King Midas
+  description: "\u2022 Passive: Midas' Touch   Increase all income by 50%."
+  activeGift: {fileID: 11400000, guid: f464baf842f48c640b50a0f50f764e55, type: 2}
   passiveGifts:
-  - {fileID: 0}
-  - {fileID: 0}
-  sprite: {fileID: 21300000, guid: 2033dd8b50f75984d97a95fffb4a766d, type: 3}
+  - {fileID: 11400000, guid: 0560fd46e9217bf4e9b0ea7b3db8cdea, type: 2}
+  sprite: {fileID: 21300000, guid: da9dee9ee67f54d4694ef26d95a607a3, type: 3}
   rarity: 4

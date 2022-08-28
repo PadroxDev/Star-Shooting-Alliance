@@ -44,14 +44,6 @@ namespace Padrox
             return false;
         }
 
-        private void Update()
-        {
-            if (Keyboard.current.spaceKey.isPressed)
-            {
-                Add(Mathf.RoundToInt(100000 * Time.deltaTime));
-            }
-        }
-
         public void Summon(ScriptableLootTable dropRates, int price)
         {
             if (!InventorySystem.Instance.HasSpace() || !Buy(price)) return;

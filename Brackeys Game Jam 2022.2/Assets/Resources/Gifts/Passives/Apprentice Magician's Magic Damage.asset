@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Apprentice Magician's Magic Damage
   m_EditorClassIdentifier: 
   name: Apprentice Magician's Projectile Buffed'Up
-  StatType: 106
-  sm_Value: 0.5
+  StatType: 100
+  sm_Value: 12
   sm_ModType: 100
