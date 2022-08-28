@@ -13,7 +13,8 @@ namespace Padrox.Gifts
         ProjectileSpeed = 103,
         ProjectilePerce = 104,
         ProjectileBounces = 105,
-        GravityResistance = 106,
+        ProjectileScale = 106,
+        GravityResistance = 107,
         EnemyRelatedStuff = 200 // Enemy
     }
 
@@ -62,6 +63,9 @@ namespace Padrox.Gifts
                         break;
                     case StatType.ProjectileBounces:
                         stats.ProjectileBounces.AddModifier(mod);
+                        break;
+                    case StatType.ProjectileScale:
+                        stats.ProjectileScale.AddModifier(mod);
                         break;
                     case StatType.GravityResistance:
                         stats.GravityResistance.AddModifier(mod);

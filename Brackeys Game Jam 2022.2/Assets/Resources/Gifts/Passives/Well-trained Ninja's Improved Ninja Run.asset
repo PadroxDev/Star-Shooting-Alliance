@@ -9,11 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28b253243cb27d2459ffbd9ae8d1699f, type: 3}
-  m_Name: BigProjectiles
+  m_Script: {fileID: 11500000, guid: 873f4ef842cce534dbfded1d324539d6, type: 3}
+  m_Name: Well-trained Ninja's Improved Ninja Run
   m_EditorClassIdentifier: 
-  name: Miss Fortune's bullet storm
-  cooldownTime: 10
-  activeTime: 5
-  sm_Value: 1
-  sm_ModType: 300
+  name: Well-trained Ninja's Improved Ninja Run
+  StatType: 0
+  sm_Value: 0.3
+  sm_ModType: 200

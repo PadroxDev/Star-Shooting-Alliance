@@ -12,13 +12,14 @@ namespace Padrox
         private LayerMask whatIsBorder;
 
         public Vector3 ShootDir { get; private set; }
-        public int Damage { get; private set; }
-        public float Speed { get; private set; }
-        public int Perce { get; private set; }
-        public float Scale { get; private set; }
-        public int Bounces { get; private set; }
+        public int Damage;
+        public float Speed;
+        public int Perce;
+        public float Scale;
+        public int Bounces;
 
         public Action<Transform, Transform> OnHit;
+        public Action<Transform> OnBounce;
 
         public List<Collider2D> TargetsHit { get; private set; }
 
@@ -40,10 +41,11 @@ namespace Padrox
             TargetsHit = new List<Collider2D>();
         }
 
-        private void OnCollisionEnter2D(Collision2D collision)
+        private void SetDirection(Vector2 direction)
         {
-            Debug.Log("Collision: " + collision.collider.name);
-            
+            ShootDir = direction;
+            rb.velocity = (ShootDir * Speed);
+            transform.eulerAngles = new Vector3(0, 0, Helpers.GetAngleFromVectorFloat(ShootDir));
         }
 
         private async void OnTriggerEnter2D(Collider2D collider)
@@ -71,20 +73,20 @@ namespace Padrox
             }
         }
 
-        private void SetDirection(Vector2 direction)
-        {
-            ShootDir = direction;
-            rb.velocity = (ShootDir * Speed);
-            transform.eulerAngles = new Vector3(0, 0, Helpers.GetAngleFromVectorFloat(ShootDir));
-        }
+
 
         private void Bounce(Collider2D collider)
         {
             Bounces--;
+            OnBounce?.Invoke(transform);
             Vector3 colliderPoint = collider.ClosestPoint(transform.position);
             Vector3 direction = colliderPoint - transform.position;
             RaycastHit2D hit = Physics2D.Raycast(transform.position, direction.normalized, direction.magnitude, whatIsBorder);
-            if (!hit) Destroy(gameObject);
+            if (!hit)
+            {
+                Destroy(gameObject);
+                return;
+            }
             Vector3 reflectDir = Vector3.Reflect(transform.right, hit.normal);
             Debug.DrawLine(transform.position, transform.position + reflectDir * 3f, Color.red, 3f);
             SetDirection(reflectDir.normalized);

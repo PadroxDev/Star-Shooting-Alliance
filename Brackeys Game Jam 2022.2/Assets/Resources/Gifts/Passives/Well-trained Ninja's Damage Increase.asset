@@ -9,11 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b3f02681c6530147952a675bab16b6c, type: 3}
-  m_Name: SpeedBoostGift
+  m_Script: {fileID: 11500000, guid: 873f4ef842cce534dbfded1d324539d6, type: 3}
+  m_Name: Well-trained Ninja's Damage Increase
   m_EditorClassIdentifier: 
-  name: Speed Boost
-  cooldownTime: 8
-  activeTime: 4
+  name: Well-trained Ninja's Damage Increase
+  StatType: 100
   sm_Value: 20
   sm_ModType: 100

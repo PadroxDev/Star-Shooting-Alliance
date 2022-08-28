@@ -1,29 +1,29 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Padrox.CharacterStats;
 
 namespace Padrox
 {
-    public enum MovementTypes
-    {
-        KeepItsDistanceAndMoveSideWays,
-    }
-
     public class EnemyAI : MonoBehaviour
     {
-        public float minDistanceWithTarget = 30;
-        public float sideWaysSpeed = 3f;
-        public float sideWaysAmplitude = 1f;
-        public LayerMask WhatIsBorder;
-        public float raycastRange = 1f;
+        [SerializeField] private Transform _projectilePrefab;
 
-        public MovementTypes MovementType;
+        public float TargetDistance = 30;
+        public float RetreatDistance = 20f;
+
+        public float SideWaysSpeed = 3f;
+        public float SideWaysAmplitude = 1f;
+
+        public LayerMask WhatIsBorder;
+        public float RaycastRange = 1f;
+
+        public LayerMask WhatIsPlayer;
+        public float ShootingRange = 10f;
 
         public Transform Target { get; private set; }
 
         public Vector2 Direction { get; private set; }
+
+        private float nextAttackTime;
 
         private ControllerComponent _controller;
         private EnemyStats _stats;
@@ -34,63 +34,70 @@ namespace Padrox
             _stats = GetComponent<EnemyStats>();
         }
 
+        private void Update()
+        {
+            Shoot();
+        }
+
         private void FixedUpdate()
         {
-            Direction = Vector3.zero;
             Move();
         }
 
         private void Move()
         {
-            switch(MovementType)
+            if (Target == null) return;
+            Direction = Target.position - transform.position;
+            float magnitude = Direction.magnitude;
+            if (magnitude > TargetDistance)
             {
-                case MovementTypes.KeepItsDistanceAndMoveSideWays:
-                    KeepItsDistanceAndMoveSideWays();
-                    break;
+                _controller.MoveTo(Direction); // Move Towards Player
             }
-        }
-
-        private void KeepItsDistanceAndMoveSideWays()
-        {
-            // Direction towards the target
-            Vector2 dirTowardsTarget = Target.position - transform.position;
-            // Magnitude
-            float magnitude = dirTowardsTarget.magnitude;
-            if (magnitude <= minDistanceWithTarget)
+            else if (magnitude < RetreatDistance)
             {
-                Direction += -dirTowardsTarget.normalized;
+                _controller.MoveTo(-Direction); // Retreat
             }
             else
             {
-                Direction += new Vector2((Mathf.Sin(Time.time) * sideWaysSpeed) * sideWaysAmplitude, 0);
+                Direction *= Mathf.Sin(Time.time * SideWaysSpeed) * SideWaysAmplitude;
+                _controller.MoveTo(Direction);
             }
-
-            Direction = Vector2.ClampMagnitude(Direction, 1);
 
             RaycastHit2D[] results = new RaycastHit2D[1];
             int hit = Physics2D.RaycastNonAlloc(transform.position, Direction.normalized, results,
-                raycastRange, WhatIsBorder);
-
-            if (hit > 0) // We hit the border
+                RaycastRange, WhatIsBorder);
+            if (hit > 0)
             {
-                _controller.Dash(-Direction.normalized, 5); // Dash to the oppose Direction
-                return;
+                _controller.MoveTo(results[0].normal);
             }
-            _controller.MoveTo(Direction);
+        }
+
+        private void Shoot()
+        {
+            if (Target == null) return;
+            Vector2 direction = Target.position - transform.position;
+            float magnitude = Vector2.Distance(transform.position, Target.position);
+            if (magnitude > ShootingRange) return;
+
+            if (Time.time < nextAttackTime) return;
+            nextAttackTime = Time.time + 1 / _stats.AttackRate.Value;
+
+            RaycastHit2D[] results = new RaycastHit2D[1];
+            int hit = Physics2D.RaycastNonAlloc(transform.position, direction.normalized, results, ShootingRange,
+                WhatIsPlayer);
+            if (hit <= 0 || results[0].collider.tag == "Border") return;
+
+            Vector3 shootPoint = transform.position + (Vector3)direction.normalized * 0.5f;
+            Transform projectileTransform = Instantiate(_projectilePrefab, shootPoint, Quaternion.identity);
+            projectileTransform.GetComponent<EnemyProjectile>().Setup(
+                direction.normalized, _stats.AttackDamage.Value, _stats.ProjectileSpeed.Value,
+                _stats.Perce.Value, _stats.Scale.Value, _stats.Bounces.Value);
+            Destroy(projectileTransform.gameObject, _stats.ProjectileLifetime.Value);
         }
 
         public void SetTarget(Transform target)
         {
             Target = target;
-        }
-
-        private void OnDrawGizmosSelected()
-        {
-            if (MovementType == MovementTypes.KeepItsDistanceAndMoveSideWays)
-            {
-                Gizmos.color = Color.red;
-                Gizmos.DrawWireSphere(transform.position, minDistanceWithTarget);
-            }
         }
     }
 }

@@ -17,14 +17,14 @@ namespace Padrox
 
         public Ally ally { get; private set; }
 
-        public void Init(Ally newAlly)
+        public void Init(InventoryUI sender, Ally newAlly)
         {
             ally = newAlly;
 
             icon.sprite = ally.sprite;
             icon.enabled = true;
             nameText.text = ally.name;
-            backgroundImage.color = InventoryUI.Instance.GetRarityColor(ally.rarity);
+            backgroundImage.color = sender.GetRarityColor(ally.rarity);
             button.interactable = true;
             equippedTick.enabled = Equipped;
         }

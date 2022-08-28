@@ -49,14 +49,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb93692463eca3345bcd0a1008f0cb37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minDistanceWithTarget: 5
-  sideWaysSpeed: 0.6
-  sideWaysAmplitude: 0.4
+  _projectilePrefab: {fileID: 3347410132567577470, guid: 563e34d976da15e42b224b7f0283b872, type: 3}
+  TargetDistance: 5
+  RetreatDistance: 3
+  SideWaysSpeed: 0.5
+  SideWaysAmplitude: 0.5
   WhatIsBorder:
     serializedVersion: 2
     m_Bits: 256
-  raycastRange: 1
-  MovementType: 0
+  RaycastRange: 1
+  WhatIsPlayer:
+    serializedVersion: 2
+    m_Bits: 768
+  ShootingRange: 5
 --- !u!114 &3273409029259018238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85,6 +90,20 @@ MonoBehaviour:
     BaseValue: 500
   MoveSpeed:
     BaseValue: 20
+  AttackDamage:
+    BaseValue: 10
+  AttackRate:
+    BaseValue: 2
+  ProjectileLifetime:
+    BaseValue: 20
+  ProjectileSpeed:
+    BaseValue: 10
+  Perce:
+    BaseValue: 1
+  Scale:
+    BaseValue: 2
+  Bounces:
+    BaseValue: 1
 --- !u!212 &3890520645397381841
 SpriteRenderer:
   m_ObjectHideFlags: 0

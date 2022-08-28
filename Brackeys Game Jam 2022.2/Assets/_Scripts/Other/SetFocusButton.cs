@@ -6,9 +6,11 @@ namespace Padrox
 {
     public class SetFocusButton : MonoBehaviour
     {
+        [SerializeField] private InventoryUI _inventoryUI;
+
         public void SetFocus(InventorySlot slot)
         {
-            InventoryUI.Instance.SetFocus(slot);
+            _inventoryUI.SetFocus(slot);
         }
     }
 }

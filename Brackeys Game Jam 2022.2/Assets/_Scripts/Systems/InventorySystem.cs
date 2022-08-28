@@ -22,7 +22,7 @@ namespace Padrox
         [SerializeField] private string inventoryFilename;
         [SerializeField] private string equippedFilename;
 
-        private void Start()
+        public void LoadInventorySave()
         {
             Inventory = FileHandler.ReadFromJSON<Ally>(inventoryFilename);
             List<Ally> equippedAllies = FileHandler.ReadFromJSON<Ally>(equippedFilename);
@@ -34,8 +34,8 @@ namespace Padrox
                     EquippedAllies[i] = equippedAllies[i];
                 }
             }
+            Inventory.RemoveAll(x => x == null);
             OnAllyChangedCallback?.Invoke();
-            InventoryUI.Instance.UpdateEquippedUI();
         }
 
         public bool AddAlly(Ally ally)

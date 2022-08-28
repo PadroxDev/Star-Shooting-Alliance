@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: Merry
   m_EditorClassIdentifier: 
   name: Merry
-  description: 
-  activeGift: {fileID: 0}
+  description: She rings her chrismas bells to boost all your Stats by 30%!
+  activeGift: {fileID: 11400000, guid: ca8935b55ee65304f8559fceddf60524, type: 2}
   passiveGifts:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: d3399aba0091328489ca770843c3a372, type: 2}
   sprite: {fileID: 21300000, guid: 16d11a9171dfbf741aa4353430f9a9ff, type: 3}
   rarity: 4

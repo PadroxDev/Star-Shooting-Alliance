@@ -10,13 +10,21 @@ namespace Padrox
         [SerializeField] private GameObject _loaderCanvas;
         [SerializeField] private Animator _animator;
 
-        [SerializeField] private Button[] _levelButtons;
+        private Button[] _levelButtons;
 
-        private void Start()
+        private void GetLevelButtons()
         {
+            GameObject levelButtonsParent = GameObject.Find("LevelButtonsContent");
+            _levelButtons = levelButtonsParent.GetComponentsInChildren<Button>();
+        }
+
+        public void LockButtons()
+        {
+            GetLevelButtons();
+
             int levelReached = PlayerPrefs.GetInt("LevelReached", 1);
 
-            for(int i = levelReached; i < _levelButtons.Length; i++)
+            for (int i = levelReached; i < _levelButtons.Length; i++)
             {
                 _levelButtons[i].interactable = false;
             }

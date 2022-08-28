@@ -17,10 +17,10 @@ MonoBehaviour:
     of missing health \u2022 Passive: Health Augment    Increases Player's maxhealth
     by 30% \u2022 Passive: Healing Benediction    Recover 1% of your maximum health
     each second \u2022 Passive: Gravity Pool    Gives the player 20% of gravity resistance"
-  activeGift: {fileID: 11400000, guid: 564e10b7d7b2b9b4d96424653b64abb1, type: 2}
+  activeGift: {fileID: 11400000, guid: 717acdc88fdd89b4fbc29006b881dfb5, type: 2}
   passiveGifts:
-  - {fileID: 11400000, guid: b3ab2cfb6f85db14897fe6447aeed62c, type: 2}
   - {fileID: 11400000, guid: bedae0c3654ccb7409e477f3d7e5e416, type: 2}
   - {fileID: 11400000, guid: 90730741ec3808a49b755f28c4b85df0, type: 2}
+  - {fileID: 11400000, guid: b3ab2cfb6f85db14897fe6447aeed62c, type: 2}
   sprite: {fileID: 21300000, guid: 02570b77589acc14995076bd5ac5d6b1, type: 3}
   rarity: 2

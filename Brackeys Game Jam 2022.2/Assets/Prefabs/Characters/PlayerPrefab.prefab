@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1015380160051440814
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4464577030757632498}
-  m_Layer: 0
-  m_Name: InteractPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4464577030757632498
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1015380160051440814}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6871654114220022170}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2374940295090521508
 GameObject:
   m_ObjectHideFlags: 0
@@ -50,7 +19,7 @@ GameObject:
   - component: {fileID: 1940170109399781048}
   - component: {fileID: -1192475980274962595}
   - component: {fileID: 7338295761972058773}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: PlayerPrefab
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -68,8 +37,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4464577030757632498}
+  m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -138,17 +106,17 @@ MonoBehaviour:
   MaxHealth:
     BaseValue: 500
   MoveSpeed:
-    BaseValue: 500
+    BaseValue: 20
   AttackDamage:
-    BaseValue: 1000
+    BaseValue: 30
   AttackRate:
     BaseValue: 4
   ProjectileLifetime:
     BaseValue: 20
   ProjectileSpeed:
-    BaseValue: 8
+    BaseValue: 10
   ProjectilePerce:
-    BaseValue: 1
+    BaseValue: 0
   ProjectileScale:
     BaseValue: 2
   ProjectileBounces:

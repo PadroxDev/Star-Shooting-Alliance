@@ -4,10 +4,11 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Padrox
 {
-    public class InventoryUI : Singleton<InventoryUI>
+    public class InventoryUI : MonoBehaviour
     {
         [SerializeField] private Transform slotsParent;
 
@@ -25,21 +26,26 @@ namespace Padrox
         [SerializeField] private Color _equipColor;
         [SerializeField] private Color _unequipColor;
 
-        InventorySlot[] _slots;
+        public InventorySlot[] _slots;
 
         InventorySystem _inventorySystem;
 
         InventorySlot focus;
 
-        protected override void Awake()
+        protected void Awake()
         {
-            base.Awake();
             AssembleRarityColors();
+
+            _slots = slotsParent.GetComponentsInChildren<InventorySlot>();
 
             _inventorySystem = InventorySystem.Instance;
             _inventorySystem.OnAllyChangedCallback += UpdateUI;
+        }
 
-            _slots = slotsParent.GetComponentsInChildren<InventorySlot>();
+        private void Start()
+        {
+            InventorySystem.Instance.LoadInventorySave();
+            UpdateEquippedUI();
         }
 
         private void UpdateUI()
@@ -48,7 +54,7 @@ namespace Padrox
             {
                 if (i < _inventorySystem.Inventory.Count)
                 {
-                    _slots[i].Init(_inventorySystem.Inventory[i]);
+                    _slots[i].Init(this, _inventorySystem.Inventory[i]);
                 }
                 else
                 {

@@ -5,6 +5,14 @@ namespace Padrox.CharacterStats
 {
     public class EnemyStats : CharStats
     {
+        public CharacterStat AttackDamage;
+        public CharacterStat AttackRate;
+        public CharacterStat ProjectileLifetime;
+        public CharacterStat ProjectileSpeed;
+        public CharacterStat Perce;
+        public CharacterStat Scale;
+        public CharacterStat Bounces;
+
         private HealthBar _healthBar;
 
         public override void Init(HealthBar healthbar)

@@ -9,10 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 125ac1d2508142c478c16bd699efa0e7, type: 3}
-  m_Name: DashGift
+  m_Script: {fileID: 11500000, guid: 7043d8334dd70144e89b570297c82702, type: 3}
+  m_Name: Merry's Healing Gift
   m_EditorClassIdentifier: 
-  name: Dash
-  cooldownTime: 3
-  activeTime: 0.3
-  dashVelocity: 10
+  name: Merry's Healing Gift
+  cooldownTime: 15
+  activeTime: 5
+  healAmount: 0.5
+  duration: 5

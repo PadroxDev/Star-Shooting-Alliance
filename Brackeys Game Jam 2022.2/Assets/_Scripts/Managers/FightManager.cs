@@ -63,9 +63,10 @@ namespace Padrox
             _playerBrain = playerSpawned.GetComponent<BrainComponent>();
             _playerGifts = playerSpawned.GetComponent<GiftsHolder>();
 
-            _playerStats.Init(playerHealthbar);
+            
             InventorySystem.Instance.ActiveGiftsFromEquippedAllies(_playerGifts);
             _playerGifts.TriggerPassiveGifts();
+            _playerStats.Init(playerHealthbar);
             _playerBrain.SetEnemy(enemySpawned.transform);
             _playerRb.gravityScale = GravityScale * (1 - Mathf.Clamp01(_playerStats.GravityResistance.Value));
 

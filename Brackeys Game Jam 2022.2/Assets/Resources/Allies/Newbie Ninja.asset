@@ -16,7 +16,7 @@ MonoBehaviour:
   description: 
   activeGift: {fileID: 0}
   passiveGifts:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 712a78522b483f74cbcfdea58381a342, type: 2}
+  - {fileID: 11400000, guid: 97733ef79c4c85b4fb4c1162566e44ed, type: 2}
   sprite: {fileID: 21300000, guid: 32ac9485f1524d044b4cfde956d29d54, type: 3}
   rarity: 0

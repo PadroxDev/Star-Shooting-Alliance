@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: Vlad
   m_EditorClassIdentifier: 
   name: Vlad
-  description: 
-  activeGift: {fileID: 0}
+  description: "\u2022 (Active) Blood Rite:    Sacrifice half of your remaining health
+    to enter in a frenzy state increasing your Attack Rate by 100% and your Attack
+    Damage by 50%. \u2022 (Passive) Blood Lust:    Heals you for half of the damage
+    you deal. (Passive) Empowered Blood:    Doubles your MaxHealth!"
+  activeGift: {fileID: 11400000, guid: 8fcf0265dbb6ce442b43fd12cedece16, type: 2}
   passiveGifts:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 37fb31b4dbf9c6e42a8bda04dd08ffa1, type: 2}
+  - {fileID: 11400000, guid: d2af158d985c3f944aca99c5bee7de5b, type: 2}
   sprite: {fileID: 21300000, guid: 61b852259498842408a19698e27d2779, type: 3}
   rarity: 4
