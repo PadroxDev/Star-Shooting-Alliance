@@ -20,9 +20,9 @@ namespace Padrox.Gifts
         private void OnBounce(Transform projectileTransform)
         {
             Projectile projectile = projectileTransform.GetComponent<Projectile>();
-            projectile.Damage += 5;
-            projectile.Speed = (projectile.Scale * 1.1f);
-            projectile.Scale = (projectile.Scale * 1.05f);
+            projectile.Damage = Mathf.RoundToInt(projectile.Scale * 1.1f);
+            projectile.Speed = Mathf.RoundToInt(projectile.Scale * 1.1f);
+            projectile.Scale = Mathf.RoundToInt(projectile.Scale * 1.05f);
         }
     }
 }
