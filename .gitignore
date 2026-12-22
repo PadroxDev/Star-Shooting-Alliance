@@ -58,3 +58,10 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
+
+# Purchased or non-redistributable assets, kept out of this public repository
+# (see THIRD_PARTY.md). The .meta files stay, so the references are restored
+# once the images are back in place.
+/Brackeys Game Jam 2022.2/Assets/Artwork/**/*.png
+/Brackeys Game Jam 2022.2/Assets/Thirdparties/Inguz Media Studio/
+/Brackeys Game Jam 2022.2/Assets/Thirdparties/Inguz Media Studio.meta
